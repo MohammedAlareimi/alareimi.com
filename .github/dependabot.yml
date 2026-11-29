@@ -5,6 +5,10 @@ updates:
     schedule: { interval: weekly }
     groups:
       astro: { patterns: ['astro', '@astrojs/*'] }
+    ignore:
+      # Major TypeScript upgrades wait until @astrojs/check supports them.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
