@@ -1,0 +1,23 @@
+---
+import build from '../data/build.json';
+const built = new Date(build.builtAt);
+const builtLabel = built.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' });
+---
+<div class="tiles">
+  <div class="tile">
+    <div class="tile-label">Last deploy</div>
+    <div class="tile-value"><time datetime={build.builtAt} data-relative>{builtLabel}</time></div>
+  </div>
+  <div class="tile">
+    <div class="tile-label">Pipeline checks</div>
+    <div class="tile-value ok"><span class="dot" aria-hidden="true"></span>{build.checks.length} / {build.checks.length} passed</div>
+  </div>
+  <div class="tile">
+    <div class="tile-label">Security headers</div>
+    <div class="tile-value">{build.securityHeaders.length} enforced</div>
+  </div>
+  <div class="tile">
+    <div class="tile-label">Trackers · cookies</div>
+    <div class="tile-value">{build.trackers} · {build.cookies}</div>
+  </div>
+</div>

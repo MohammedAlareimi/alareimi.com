@@ -4,7 +4,7 @@ summary: KQL and Sigma detections kept in Git, tested in CI and deployed to Micr
 status: in-progress
 stack: [Microsoft Sentinel, KQL, Sigma, GitHub Actions, Bicep]
 data_sources: [SigninLogs, AuditLogs, SecurityEvent]
-date: 2027-01-05
+date: 2026-11-29
 order: 10
 ---
 

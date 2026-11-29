@@ -1,69 +1,65 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import HealthTiles from '../components/HealthTiles.astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../config';
+import { proof } from '../data/career';
 
-const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
-  (a, b) => a.data.order - b.data.order,
-);
-const posts = (await getCollection('writing', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const statusPill = { live: ['enabled', 'pill-ok'], 'in-progress': ['in progress', 'pill-warn'], archived: ['disabled', 'pill-muted'] } as const;
 ---
-<Base>
-  <p class="eyebrow">{SITE.name} · {SITE.role}</p>
-  <h1>I build the tooling a SOC runs on.</h1>
-  <p class="lede">
-    I'm a security engineer who specialises in SIEM platform engineering and security automation across
-    Microsoft Sentinel and Splunk. Since 2023 I've worked in UK public-sector security operations, building
-    detections, health monitoring and SOAR workflows that analysts depend on every day.
-  </p>
-  <p>
-    This site is where I publish what I build in my own lab: detections as code, playbooks, and the
-    write-ups behind them.
-  </p>
-  <div class="ctas">
-    <a class="btn btn-primary" href="/projects/">View projects</a>
-    <a class="btn btn-ghost" href="/contact/">Get in touch</a>
-    <a class="btn btn-ghost" href={SITE.cvPath}>CV (PDF)</a>
+<Base crumb="Overview · Home">
+  <div class="grid" style="gap:1.25rem">
+    <section class="panel" aria-labelledby="who">
+      <div class="panel-body">
+        <div class="entity" style="margin-bottom:1rem">
+          <img class="avatar" src="/img/mohammed.webp" alt="Mohammed Alareimi" width="72" height="72" />
+          <div>
+            <div class="entity-type">entity · user</div>
+            <div class="entity-name">{SITE.name}</div>
+            <div class="entity-sub">Security engineer · SIEM &amp; SOC engineering · Sheffield, UK</div>
+          </div>
+        </div>
+        <h1 id="who">I build the tooling a SOC runs on.</h1>
+        <p class="lede">
+          SIEM platform engineering and security automation across Microsoft Sentinel and Splunk. Since 2023 I've
+          worked in UK public-sector security operations. This site is a small SIEM about me: the logs are my
+          experience, the rules are my projects, and the health page is the site watching itself.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/projects/">View projects</a>
+          <a class="btn" href="/experience/">View experience</a>
+          <a class="btn" href={SITE.cvPath}>CV (PDF)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="health">
+      <div class="panel-head"><h2 class="panel-title" id="health">site health · from the last build</h2><a href="/health/">Details →</a></div>
+      <div class="panel-body"><HealthTiles /></div>
+    </section>
+
+    <div class="grid grid-2">
+      <section class="panel" aria-labelledby="events">
+        <div class="panel-head"><h2 class="panel-title" id="events">top events · what I've delivered</h2><a href="/experience/">All logs →</a></div>
+        <ul class="rows">
+          {proof.map((p) => <li><span class="t">{p.time}</span><span>{p.text}</span><span></span></li>)}
+        </ul>
+      </section>
+
+      <section class="panel" aria-labelledby="rules">
+        <div class="panel-head"><h2 class="panel-title" id="rules">analytics rules · projects</h2><a href="/projects/">All rules →</a></div>
+        <ul class="rows">
+          {projects.map((p) => (
+            <li>
+              <span class="t">{p.data.date.getFullYear()}</span>
+              <a href={`/projects/${p.id}/`}>{p.data.title}<span class="sub">{p.data.summary}</span></a>
+              <span class={`pill ${statusPill[p.data.status][1]}`}>{statusPill[p.data.status][0]}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
   </div>
-
-  <h2>What I've delivered</h2>
-  <ul class="proof">
-    <li>
-      <strong>Platform health, owned.</strong>
-      Built Sentinel platform health monitoring that an engineering team adopted as its daily health check. It is
-      credited with surfacing live production failures.
-    </li>
-    <li>
-      <strong>Automation that holds up in production.</strong>
-      Built assurance monitoring and self-healing retries for SOC incident automation, and root-caused and fixed a
-      recurring production Logic App failure.
-    </li>
-    <li>
-      <strong>Detections that survive a migration.</strong>
-      Migrated 15+ production detections from Splunk SPL to Sentinel KQL during a national SIEM transition.
-    </li>
-  </ul>
-
-  <h2>Projects</h2>
-  <ul class="cards">
-    {projects.map((p) => <ProjectCard project={p} />)}
-  </ul>
-  <p><a href="/projects/">All projects →</a></p>
-
-  {posts.length > 0 && (
-    <>
-      <h2>Writing</h2>
-      <ul class="post-list">
-        {posts.map((post) => (
-          <li>
-            <a href={`/writing/${post.id}/`}>{post.data.title}</a><br />
-            <time datetime={post.data.date.toISOString()}>{post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</time>
-          </li>
-        ))}
-      </ul>
-    </>
-  )}
+  <script is:inline src="/relative-time.js"></script>
 </Base>

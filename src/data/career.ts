@@ -1,0 +1,38 @@
+// Career events, shown as log rows. CV-level wording only.
+// Rule: Home Office = employer name + job title, nothing more.
+export type Source = 'NHS England' | 'Home Office' | 'Education' | 'Certification';
+
+export interface CareerEvent {
+  time: string; // YYYY-MM
+  source: Source;
+  role: string;
+  event: string;
+}
+
+export const career: CareerEvent[] = [
+  { time: '2026-04', source: 'Home Office', role: 'Associate DevOps Engineer', event: 'Joined the Home Office' },
+  { time: '2026-01', source: 'NHS England', role: 'Security Engineer, SOC Engineering', event: 'Root-caused and fixed a recurring production Logic App failure in SOC incident automation' },
+  { time: '2026-01', source: 'NHS England', role: 'Security Engineer, SOC Engineering', event: 'Built assurance monitoring and self-healing retries for SOC incident workflows' },
+  { time: '2025-06', source: 'Certification', role: '—', event: 'Blue Team Level 1 (BTL1)' },
+  { time: '2025', source: 'Certification', role: '—', event: 'Army Cyber Spartan: blue-team exercise' },
+  { time: '2025-01', source: 'NHS England', role: 'Threat Hunter', event: 'Co-led device-security reporting pipelines (Logic Apps, KQL, Power BI) and turned validated hunts into detections' },
+  { time: '2024-04', source: 'NHS England', role: 'Security Engineer, SOC Engineering', event: 'Built Sentinel platform health monitoring, adopted as the team’s daily health check' },
+  { time: '2024-04', source: 'NHS England', role: 'Security Engineer, SOC Engineering', event: 'Migrated 15+ production detections from Splunk SPL to Sentinel KQL' },
+  { time: '2023-10', source: 'Education', role: 'BSc (Hons) Cyber Security', event: 'Started degree apprenticeship, Cranfield University' },
+  { time: '2023-03', source: 'NHS England', role: 'SOC Analyst', event: 'Cut false positives on a cloud detection by 20–30%, impact-tested over seven days' },
+  { time: '2023', source: 'Certification', role: '—', event: 'Splunk Fundamentals 1 and 2' },
+];
+
+export const proof = [
+  { time: '2024', text: 'Sentinel health monitoring adopted as the team’s daily check' },
+  { time: '2024', text: '15+ production detections migrated from SPL to KQL' },
+  { time: '2026', text: 'Recurring production Logic App failure root-caused and fixed' },
+];
+
+export const skills = [
+  { group: 'SIEM', items: ['Microsoft Sentinel', 'Splunk', 'Defender XDR'] },
+  { group: 'Automation', items: ['Azure Logic Apps', 'ServiceNow integration', 'Azure Monitor', 'REST APIs', 'Power BI'] },
+  { group: 'As code', items: ['Git', 'GitLab CI/CD', 'GitHub Actions', 'Azure DevOps'] },
+  { group: 'Query', items: ['KQL', 'SPL', 'SQL'] },
+  { group: 'Cloud', items: ['Azure', 'Entra ID', 'AWS'] },
+];

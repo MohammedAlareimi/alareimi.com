@@ -1,7 +1,7 @@
 ---
 title: How this site is built and secured
 summary: Why a portfolio needs CI gates and a Content-Security-Policy, and how I set them up on Cloudflare for the cost of a domain.
-date: 2026-12-01
+date: 2026-11-29
 tags: [CI/CD, Cloudflare, Security headers]
 ---
 

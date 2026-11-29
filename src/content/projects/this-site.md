@@ -4,7 +4,7 @@ summary: A static portfolio treated like a production service, with CI gates, st
 status: live
 stack: [Astro, Cloudflare Workers, GitHub Actions, Wrangler]
 repo: https://github.com/MohammedAlareimi/alareimi.com
-date: 2026-12-01
+date: 2026-11-29
 order: 20
 ---
 

@@ -89,4 +89,9 @@ if (errors.length) {
   console.error(`verify-dist: ${errors.length} problem(s)\n` + errors.map((e) => `  ✗ ${e}`).join('\n'));
   process.exit(1);
 }
+const { writeFile } = await import('node:fs/promises');
+await writeFile(join(DIST, 'health.json'), JSON.stringify({
+  gate: 'passed', scannedAt: new Date().toISOString(), pages: html.length, files: textFiles.length,
+  publicRules: PUBLIC_DENY.length, privateRules: PRIVATE_DENY.length, findings: 0,
+}));
 console.log(`verify-dist: OK – ${html.length} pages, ${textFiles.length} files scanned, ${PRIVATE_DENY.length} private terms.`);

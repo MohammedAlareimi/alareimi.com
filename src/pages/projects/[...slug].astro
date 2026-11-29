@@ -10,23 +10,34 @@ const { project } = Astro.props;
 const { Content } = await render(project);
 const d = project.data;
 const fmt = (x: Date) => x.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
-const statusLabel = { live: 'live', 'in-progress': 'in progress', archived: 'archived' }[d.status];
+const statusPill = { live: ['enabled', 'pill-ok'], 'in-progress': ['in progress', 'pill-warn'], archived: ['disabled', 'pill-muted'] } as const;
 ---
-<Base title={d.title} description={d.summary}>
-  <p class="eyebrow"><a href="/projects/">← Projects</a></p>
-  <h1>{d.title}</h1>
-  <p class="lede">{d.summary}</p>
-  <dl class="meta card">
-    <dt>status</dt><dd class={`status status-${d.status}`}>{statusLabel}</dd>
-    <dt>stack</dt><dd>{d.stack.join(' · ')}</dd>
-    {d.data_sources && <><dt>data</dt><dd>{d.data_sources.join(' · ')}</dd></>}
-    {d.attack && <><dt>att&amp;ck</dt><dd>{d.attack.join(' · ')}</dd></>}
-    <dt>started</dt><dd>{fmt(d.date)}</dd>
-    {d.updated && <><dt>updated</dt><dd>{fmt(d.updated)}</dd></>}
-    {d.repo && <><dt>repo</dt><dd><a href={d.repo}>{d.repo.replace('https://', '')}</a></dd></>}
-  </dl>
-  <article class="prose">
-    <Content />
-  </article>
-  <p class="note">Built and tested in my own lab tenant. No employer data, code or configuration.</p>
+<Base title={d.title} description={d.summary} crumb={`Analytics rules · ${d.title}`}>
+  <div class="page-head">
+    <p class="kicker"><a href="/projects/">analytics rules</a> / rule details</p>
+    <h1>{d.title}</h1>
+    <p class="lede">{d.summary}</p>
+  </div>
+  <div class="grid grid-side">
+    <aside class="panel" aria-label="Rule metadata">
+      <div class="panel-head"><h2 class="panel-title">rule metadata</h2></div>
+      <div class="panel-body">
+        <dl class="meta">
+          <dt>status</dt><dd><span class={`pill ${statusPill[d.status][1]}`}>{statusPill[d.status][0]}</span></dd>
+          <dt>stack</dt><dd>{d.stack.join(' · ')}</dd>
+          {d.data_sources && <><dt>data</dt><dd>{d.data_sources.join(' · ')}</dd></>}
+          {d.attack && <><dt>att&amp;ck</dt><dd>{d.attack.join(' · ')}</dd></>}
+          <dt>created</dt><dd>{fmt(d.date)}</dd>
+          {d.updated && <><dt>modified</dt><dd>{fmt(d.updated)}</dd></>}
+          {d.repo && <><dt>source</dt><dd><a href={d.repo}>GitHub repo</a></dd></>}
+        </dl>
+      </div>
+    </aside>
+    <section class="panel" aria-label="Rule description">
+      <div class="panel-body">
+        <article class="prose"><Content /></article>
+        <p class="note">Built and tested in my own lab. No employer data, code or configuration.</p>
+      </div>
+    </section>
+  </div>
 </Base>

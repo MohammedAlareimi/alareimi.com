@@ -7,12 +7,12 @@
     e.preventDefault();
     var btn = form.querySelector('button[type="submit"]');
     btn.disabled = true;
-    status.textContent = 'Sending…';
+    status.textContent = 'Submitting…';
     fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
       .then(function (r) {
         if (r.ok) {
           form.reset();
-          status.textContent = 'Thanks – your message has been sent.';
+          status.textContent = 'Incident created. I\'ll reply by email.';
         } else {
           status.textContent = 'Sorry, that didn’t send. Please try again or message me on LinkedIn.';
         }

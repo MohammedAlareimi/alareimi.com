@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { career } from '../data/career';
+const sources = ['NHS England', 'Home Office', 'Education', 'Certification'] as const;
+---
+<Base title="Experience" crumb="Logs · Experience" description="Mohammed Alareimi's experience, presented as a log query: roles, achievements, education and certifications.">
+  <div class="page-head">
+    <p class="kicker">logs · experience</p>
+    <h1>Career logs</h1>
+    <p class="lede">My experience as a query. Use the filters to narrow it down; the query updates as you do.</p>
+  </div>
+  <section class="panel" aria-labelledby="results-title">
+    <h2 class="sr-only" id="results-title">Experience log</h2>
+    <pre class="query" id="kql" aria-label="Query"><span class="tbl">Career</span>
+| <span class="kw">sort by</span> TimeGenerated <span class="kw">desc</span>
+| <span class="kw">project</span> TimeGenerated, Source, Role, Event</pre>
+    <div class="chips" role="group" aria-label="Filter by source">
+      {sources.map((s) => <button type="button" class="chip" aria-pressed="false" data-source={s}>{s}</button>)}
+    </div>
+    <p class="results-meta" id="meta" aria-live="polite">{career.length} results</p>
+    <div class="table-wrap">
+      <table class="log">
+        <thead><tr><th scope="col">TimeGenerated</th><th scope="col">Source</th><th scope="col" class="col-role">Role</th><th scope="col">Event</th></tr></thead>
+        <tbody>
+          {career.map((e) => (
+            <tr data-source={e.source}>
+              <td class="t">{e.time}</td><td class="src">{e.source}</td><td class="col-role">{e.role}</td><td>{e.event}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <script is:inline src="/logs.js"></script>
+</Base>

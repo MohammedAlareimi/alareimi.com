@@ -12,5 +12,18 @@
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
+  },
+  "env": {
+    "preview": {
+      // Private review copy. Builds with PREVIEW=1 add a noindex header.
+      "name": "alareimi-com-preview",
+      "workers_dev": false,
+      "routes": [{ "pattern": "preview.alareimi.com", "custom_domain": true }],
+      "assets": {
+        "directory": "./dist",
+        "html_handling": "auto-trailing-slash",
+        "not_found_handling": "404-page"
+      }
+    }
   }
 }

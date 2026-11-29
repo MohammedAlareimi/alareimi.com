@@ -1,38 +1,44 @@
 ---
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
 import '../styles/global.css';
-import { getCollection } from 'astro:content';
+import Icon from '../components/Icon.astro';
 import { SITE } from '../config';
 
 interface Props {
   title?: string;
   description?: string;
+  crumb?: string; // SIEM-style location shown in the top bar, e.g. "Logs · Experience"
 }
-const { title, description = SITE.description } = Astro.props;
+const { title, description = SITE.description, crumb = 'Overview · Home' } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.role}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const path = Astro.url.pathname;
 
-// Writing only appears in the nav once something is published.
-const posts = await getCollection('writing', ({ data }) => !data.draft);
 const nav = [
-  { href: '/projects/', label: 'Projects' },
-  ...(posts.length ? [{ href: '/writing/', label: 'Writing' }] : []),
-  { href: '/about/', label: 'About' },
-  { href: '/contact/', label: 'Contact' },
-];
+  { href: '/', label: 'Overview', plain: 'Home', icon: 'overview' },
+  { href: '/about/', label: 'Entity', plain: 'About me', icon: 'entity' },
+  { href: '/experience/', label: 'Logs', plain: 'Experience', icon: 'logs' },
+  { href: '/projects/', label: 'Analytics rules', plain: 'Projects', icon: 'rules' },
+  { href: '/health/', label: 'Health', plain: 'Site status', icon: 'health' },
+] as const;
+const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href)) ? 'page' : undefined;
 const year = new Date().getFullYear();
 ---
 <!doctype html>
 <html lang="en-GB" class="no-js">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
@@ -44,29 +50,46 @@ const year = new Date().getFullYear();
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="wrap">
+    <header class="topbar">
+      <div class="topbar-inner">
         <a class="brand" href="/">alareimi<span>.com</span></a>
-        <nav class="nav" aria-label="Main">
-          {nav.map((item) => (
-            <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
-          ))}
-          <button id="theme-toggle" class="theme-toggle" type="button">Theme</button>
-        </nav>
+        <span class="crumb" aria-hidden="true">{crumb}</span>
+        <div class="topbar-actions">
+          <button id="theme-toggle" class="btn btn-sm" type="button">Theme</button>
+          <a class="btn btn-sm btn-primary" href="/contact/" aria-current={current('/contact/')}>Create incident</a>
+        </div>
       </div>
     </header>
-    <main id="main" class="wrap">
-      <slot />
-    </main>
-    <footer class="site-footer">
-      <div class="wrap">
-        <p>© {year} {SITE.name}</p>
-        <ul>
-          <li><a href={SITE.github} rel="me noopener">GitHub</a></li>
-          <li><a href={SITE.linkedin} rel="me noopener">LinkedIn</a></li>
-          <li><a href="/contact/#privacy">Privacy</a></li>
-        </ul>
-      </div>
-    </footer>
+    <div class="shell">
+      <nav class="rail" aria-label="Main">
+        <p class="rail-label">workspace · alareimi</p>
+        {nav.map((n) => (
+          <a href={n.href} aria-current={current(n.href)}>
+            <Icon name={n.icon} />
+            <span>{n.label}<small>{n.plain}</small></span>
+          </a>
+        ))}
+      </nav>
+      <main id="main" class="main">
+        <slot />
+        <footer class="site-footer">
+          <span>© {year} {SITE.name} · Built and tested in a personal lab. No employer data.</span>
+          <ul>
+            <li><a href={SITE.github} rel="me noopener">GitHub</a></li>
+            <li><a href={SITE.linkedin} rel="me noopener">LinkedIn</a></li>
+            <li><a href={SITE.cvPath}>CV (PDF)</a></li>
+            <li><a href="/contact/#privacy">Privacy</a></li>
+          </ul>
+        </footer>
+      </main>
+    </div>
+    <nav class="tabbar" aria-label="Main (mobile)">
+      {nav.map((n) => (
+        <a href={n.href} aria-current={current(n.href)}>
+          <Icon name={n.icon} />
+          <span>{n.plain === 'About me' ? 'About' : n.plain === 'Site status' ? 'Health' : n.plain}</span>
+        </a>
+      ))}
+    </nav>
   </body>
 </html>

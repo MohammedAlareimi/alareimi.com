@@ -1,62 +1,62 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
+import { career, skills } from '../data/career';
+const timeline = career.filter((e) => e.source !== 'Certification');
 ---
-<Base title="About" description="Background, skills and certifications of Mohammed Alareimi, security engineer.">
-  <h1>About</h1>
-  <div class="prose">
-    <p class="lede">
-      I'm Mohammed, a security engineer based in Sheffield. I work on the engineering side of security operations:
-      the SIEM platform, the detections, the automation and the monitoring that tells you when any of it breaks.
-    </p>
-    <p>
-      I started in 2023 as a SOC analyst on a degree apprenticeship and moved steadily towards engineering. I
-      tuned detections, then migrated them between SIEMs, then built the health monitoring and automation around
-      them. I like work where the result is measurable: fewer false positives, failures caught earlier, less
-      manual effort for analysts.
-    </p>
+<Base title="About" crumb="Entity · About me" description="Mohammed Alareimi: security engineer focused on SIEM platform engineering, SOC engineering and security automation.">
+  <div class="page-head">
+    <p class="kicker">entity page · user</p>
+    <h1>Mohammed Alareimi</h1>
+  </div>
+  <div class="grid grid-side">
+    <aside class="panel" aria-label="Entity details">
+      <div class="panel-body">
+        <img class="avatar avatar-lg" src="/img/mohammed.webp" alt="Mohammed Alareimi" width="112" height="112" style="margin-bottom:1rem" />
+        <dl class="kv">
+          <dt>role</dt><dd>Security engineer</dd>
+          <dt>focus</dt><dd>SIEM · SOC engineering · SOAR</dd>
+          <dt>location</dt><dd>Sheffield, UK</dd>
+          <dt>first seen</dt><dd>2023 (security operations)</dd>
+          <dt>status</dt><dd><span class="pill pill-ok">active</span></dd>
+        </dl>
+        <div class="cta-row">
+          <a class="btn btn-sm" href={SITE.linkedin}>LinkedIn</a>
+          <a class="btn btn-sm" href={SITE.github}>GitHub</a>
+          <a class="btn btn-sm" href={SITE.cvPath}>CV (PDF)</a>
+        </div>
+      </div>
+    </aside>
 
-    <h2>Experience</h2>
-    <h3>Home Office · 2026 to present</h3>
-    <p>Associate DevOps Engineer.</p>
-    <h3>NHS England · 2023 to 2026</h3>
-    <ul>
-      <li><strong>Security engineer, SOC engineering.</strong> Migrated 15+ production detections from Splunk SPL
-        to Sentinel KQL. Built Sentinel platform health monitoring adopted as the team's daily health check.
-        Built assurance monitoring and self-healing retries for SOC incident automation, and fixed a recurring
-        production Logic App failure.</li>
-      <li><strong>Threat hunter.</strong> Co-led device-security reporting pipelines (Logic Apps, KQL, Power BI)
-        across a very large estate, and turned validated hunts into repeatable detections.</li>
-      <li><strong>SOC analyst.</strong> Reduced false positives on a cloud detection by 20–30% (impact-tested
-        over seven days) and triaged alerts across cloud, endpoint, network and identity.</li>
-    </ul>
+    <div class="grid">
+      <section class="panel" aria-labelledby="summary">
+        <div class="panel-head"><h2 class="panel-title" id="summary">summary</h2></div>
+        <div class="panel-body">
+          <p>I work on the engineering side of security operations: the SIEM platform, the detections, the automation and the monitoring that tells you when any of it breaks.</p>
+          <p style="margin:0">I started in 2023 as a SOC analyst on a degree apprenticeship and moved steadily towards engineering. I like work where the result is measurable: fewer false positives, failures caught earlier, less manual effort for analysts.</p>
+        </div>
+      </section>
 
-    <h2>Skills</h2>
-    <ul>
-      <li><strong>SIEM:</strong> Microsoft Sentinel (analytics rules, workbooks, playbooks), Splunk (Dashboard
-        Studio, apps, forwarders), Defender XDR</li>
-      <li><strong>Automation:</strong> Azure Logic Apps, ServiceNow integration, Azure Monitor, REST APIs, Power BI</li>
-      <li><strong>As code:</strong> Git, GitLab CI/CD, GitHub Actions, Azure DevOps, merge-request review</li>
-      <li><strong>Query:</strong> KQL, SPL, SQL</li>
-      <li><strong>Cloud:</strong> Azure, Entra ID, AWS (CloudTrail, GuardDuty)</li>
-    </ul>
+      <section class="panel" aria-labelledby="timeline">
+        <div class="panel-head"><h2 class="panel-title" id="timeline">timeline</h2><a href="/experience/">Query all logs →</a></div>
+        <ul class="rows">
+          {timeline.map((e) => (
+            <li><span class="t">{e.time}</span><span>{e.event}<span class="sub">{e.source}{e.role !== '—' ? ` · ${e.role}` : ''}</span></span><span></span></li>
+          ))}
+        </ul>
+      </section>
 
-    <h2>Education and certifications</h2>
-    <ul>
-      <li>BSc (Hons) Cyber Security Technical Professional, Cranfield University (degree apprenticeship, 2023–2027)</li>
-      <li>Blue Team Level 1 (BTL1), 2025</li>
-      <li>Splunk Fundamentals 1 and 2, 2023</li>
-    </ul>
-
-    <h2>Exercises</h2>
-    <ul>
-      <li>Army Cyber Spartan, 2025: blue-team exercise</li>
-    </ul>
-
-    <h2>Elsewhere</h2>
-    <p>
-      <a href={SITE.linkedin}>LinkedIn</a> · <a href={SITE.github}>GitHub</a> ·
-      <a href={SITE.cvPath}>CV (PDF)</a> · <a href="/contact/">Contact</a>
-    </p>
+      <section class="panel" aria-labelledby="insights">
+        <div class="panel-head"><h2 class="panel-title" id="insights">insights · skills, certifications, exercises</h2></div>
+        <div class="panel-body">
+          {skills.map((s) => (
+            <div class="insight"><h3>{s.group}</h3><div class="tags">{s.items.map((i) => <span class="tag">{i}</span>)}</div></div>
+          ))}
+          <div class="insight"><h3>certifications</h3><div class="tags"><span class="tag">BTL1 (2025)</span><span class="tag">Splunk Fundamentals 1 and 2 (2023)</span></div></div>
+          <div class="insight"><h3>exercises</h3><div class="tags"><span class="tag">Army Cyber Spartan (2025)</span></div></div>
+          <div class="insight"><h3>education</h3><div class="tags"><span class="tag">BSc (Hons) Cyber Security Technical Professional, Cranfield University</span></div></div>
+        </div>
+      </section>
+    </div>
   </div>
 </Base>

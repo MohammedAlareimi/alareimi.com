@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import HealthTiles from '../components/HealthTiles.astro';
+import build from '../data/build.json';
+import { incidents } from '../data/incidents';
+const sevPill = { Low: 'pill-info', Medium: 'pill-warn', High: 'pill-high' } as Record<string, string>;
+---
+<Base title="Site health" crumb="Health · Site status" description="Live health of alareimi.com: last deploy, pipeline checks, security headers, dependencies and incidents.">
+  <div class="page-head">
+    <p class="kicker">health · site status</p>
+    <h1>This site, monitoring itself</h1>
+    <p class="lede">Every value here comes from the build pipeline that deployed this version. Nothing is estimated, and nothing is collected about you.</p>
+  </div>
+  <div class="grid">
+    <section class="panel" aria-labelledby="h-now">
+      <div class="panel-head"><h2 class="panel-title" id="h-now">current state</h2><span class="pill pill-ok">healthy</span></div>
+      <div class="panel-body"><HealthTiles /></div>
+    </section>
+
+    <div class="grid grid-2">
+      <section class="panel" aria-labelledby="h-build">
+        <div class="panel-head"><h2 class="panel-title" id="h-build">this build</h2></div>
+        <div class="panel-body">
+          <dl class="kv">
+            <dt>built</dt><dd><time datetime={build.builtAt}>{new Date(build.builtAt).toUTCString()}</time></dd>
+            <dt>commit</dt><dd>{build.commitUrl ? <a href={build.commitUrl}>{build.commit}</a> : build.commit}</dd>
+            <dt>pipeline</dt><dd>{build.runUrl ? <a href={build.runUrl}>GitHub Actions run</a> : 'local build'}</dd>
+            <dt>hosting</dt><dd>Cloudflare Workers, static assets</dd>
+            <dt>dependencies</dt><dd>{build.directDependencies} direct · {build.installedPackages} installed (incl. dev)</dd>
+            <dt>safety gate</dt><dd id="gate">passed (a failing gate blocks deploy)</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-checks">
+        <div class="panel-head"><h2 class="panel-title" id="h-checks">pipeline checks · all must pass to deploy</h2></div>
+        <ul class="rows">
+          {build.checks.map((c) => <li><span class="t">pass</span><span>{c}</span><span class="pill pill-ok">ok</span></li>)}
+        </ul>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="h-headers">
+      <div class="panel-head"><h2 class="panel-title" id="h-headers">security headers on every response</h2></div>
+      <div class="panel-body"><div class="tags">{build.securityHeaders.map((h) => <code class="tag">{h}</code>)}</div></div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-inc">
+      <div class="panel-head"><h2 class="panel-title" id="h-inc">incidents · real ones, from running this site</h2></div>
+      <ul class="rows">
+        {incidents.map((i) => (
+          <li><span class="t">{i.date.slice(5)}</span><span>{i.title}<span class="sub">{i.detail}</span></span><span class={`pill ${sevPill[i.severity]}`}>{i.severity}</span></li>
+        ))}
+      </ul>
+    </section>
+  </div>
+  <script is:inline src="/relative-time.js"></script>
+  <script is:inline src="/health.js"></script>
+</Base>

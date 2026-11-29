@@ -1,7 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Not found" description="This page does not exist on alareimi.com. Try the home page or the projects list.">
-  <h1>404: no events matched</h1>
-  <p class="lede">The page you asked for doesn't exist. Try the <a href="/">home page</a> or <a href="/projects/">projects</a>.</p>
+<Base title="Not found" crumb="Logs · 0 results" description="This page does not exist on alareimi.com. Try the home page or the projects list.">
+  <div class="page-head">
+    <p class="kicker">query returned 0 results</p>
+    <h1>No events matched</h1>
+  </div>
+  <section class="panel">
+    <pre class="query"><span class="tbl">Pages</span>
+| <span class="kw">where</span> Url <span class="kw">==</span> <span class="str">"this one"</span>
+| <span class="kw">count</span>   <span class="kw">// 0</span></pre>
+    <div class="panel-body">
+      <p style="margin:0">This page doesn't exist. Try the <a href="/">overview</a> or the <a href="/projects/">projects</a>.</p>
+    </div>
+  </section>
 </Base>

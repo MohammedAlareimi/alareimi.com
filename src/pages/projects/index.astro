@@ -1,17 +1,30 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
-
-const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const statusPill = { live: ['enabled', 'pill-ok'], 'in-progress': ['in progress', 'pill-warn'], archived: ['disabled', 'pill-muted'] } as const;
 ---
-<Base title="Projects" description="SIEM, SOC engineering and security-automation projects built and tested in a personal lab.">
-  <h1>Projects</h1>
-  <p class="lede">Things I've built in my own lab, with the code, the design decisions and what I'd change next.</p>
-  <ul class="cards">
-    {projects.map((p) => <ProjectCard project={p} />)}
-  </ul>
-  <p class="note">Everything here is built and tested in my own lab tenant. None of it contains employer data, code or configuration.</p>
+<Base title="Projects" crumb="Analytics rules · Projects" description="Projects by Mohammed Alareimi, built and tested in a personal lab: detections as code, automation and platform engineering.">
+  <div class="page-head">
+    <p class="kicker">analytics rules · projects</p>
+    <h1>Projects</h1>
+    <p class="lede">Each project is a rule in this workspace: what it does, how it works, what it found, and what I'd change next. All built and tested in my own lab.</p>
+  </div>
+  <section class="panel" aria-labelledby="rules-title">
+    <h2 class="sr-only" id="rules-title">Project list</h2>
+    <div class="table-wrap">
+      <table class="log">
+        <thead><tr><th scope="col">Rule</th><th scope="col">Status</th><th scope="col" class="col-role">Stack</th></tr></thead>
+        <tbody>
+          {projects.map((p) => (
+            <tr>
+              <td><a href={`/projects/${p.id}/`} style="font-weight:500">{p.data.title}</a><br /><span style="color:var(--muted);font-size:0.82rem">{p.data.summary}</span></td>
+              <td><span class={`pill ${statusPill[p.data.status][1]}`}>{statusPill[p.data.status][0]}</span></td>
+              <td class="col-role" style="font-size:0.8rem;color:var(--muted)">{p.data.stack.join(' · ')}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
 </Base>
