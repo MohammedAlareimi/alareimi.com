@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+<Base title="About" description="Background, skills and certifications of Mohammed Alareimi, security engineer.">
+  <h1>About</h1>
+  <div class="prose">
+    <p class="lede">
+      I'm Mohammed, a security engineer based in Sheffield. I work on the engineering side of security operations:
+      the SIEM platform, the detections, the automation and the monitoring that tells you when any of it breaks.
+    </p>
+    <p>
+      I started in 2023 as a SOC analyst on a degree apprenticeship and moved steadily towards engineering. I
+      tuned detections, then migrated them between SIEMs, then built the health monitoring and automation around
+      them. I like work where the result is measurable: fewer false positives, failures caught earlier, less
+      manual effort for analysts.
+    </p>
+
+    <h2>Experience</h2>
+    <h3>Home Office · 2026 to present</h3>
+    <p>Security operations engineering. Built a Splunk assurance app for log-forwarding and data-feed health,
+      designed so that missing telemetry is never reported as healthy, and shipped it through GitLab merge
+      requests and change control.</p>
+    <h3>NHS England · 2023 to 2026</h3>
+    <ul>
+      <li><strong>Security engineer, SOC engineering.</strong> Migrated 15+ production detections from Splunk SPL
+        to Sentinel KQL. Built Sentinel platform health monitoring adopted as the team's daily health check.
+        Built assurance monitoring and self-healing retries for SOC incident automation, and fixed a recurring
+        production Logic App failure.</li>
+      <li><strong>Threat hunter.</strong> Co-led device-security reporting pipelines (Logic Apps, KQL, Power BI)
+        across a very large estate, and turned validated hunts into repeatable detections.</li>
+      <li><strong>SOC analyst.</strong> Reduced false positives on a cloud detection by 20–30% (impact-tested
+        over seven days) and triaged alerts across cloud, endpoint, network and identity.</li>
+    </ul>
+
+    <h2>Skills</h2>
+    <ul>
+      <li><strong>SIEM:</strong> Microsoft Sentinel (analytics rules, workbooks, playbooks), Splunk (Dashboard
+        Studio, apps, forwarders), Defender XDR</li>
+      <li><strong>Automation:</strong> Azure Logic Apps, ServiceNow integration, Azure Monitor, REST APIs, Power BI</li>
+      <li><strong>As code:</strong> Git, GitLab CI/CD, GitHub Actions, Azure DevOps, merge-request review</li>
+      <li><strong>Query:</strong> KQL, SPL, SQL</li>
+      <li><strong>Cloud:</strong> Azure, Entra ID, AWS (CloudTrail, GuardDuty)</li>
+    </ul>
+
+    <h2>Education and certifications</h2>
+    <ul>
+      <li>BSc (Hons) Cyber Security Technical Professional, Cranfield University (degree apprenticeship, 2023–2027)</li>
+      <li>Blue Team Level 1 (BTL1), 2025</li>
+      <li>Splunk Fundamentals 1 and 2, 2023</li>
+    </ul>
+
+    <h2>Elsewhere</h2>
+    <p>
+      <a href={SITE.linkedin}>LinkedIn</a> · <a href={SITE.github}>GitHub</a> ·
+      <a href={SITE.cvPath}>CV (PDF)</a> · <a href="/contact/">Contact</a>
+    </p>
+  </div>
+</Base>

@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => !data.draft);
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const { Content } = await render(project);
+const d = project.data;
+const fmt = (x: Date) => x.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+const statusLabel = { live: 'live', 'in-progress': 'in progress', archived: 'archived' }[d.status];
+---
+<Base title={d.title} description={d.summary}>
+  <p class="eyebrow"><a href="/projects/">← Projects</a></p>
+  <h1>{d.title}</h1>
+  <p class="lede">{d.summary}</p>
+  <dl class="meta card">
+    <dt>status</dt><dd class={`status status-${d.status}`}>{statusLabel}</dd>
+    <dt>stack</dt><dd>{d.stack.join(' · ')}</dd>
+    {d.data_sources && <><dt>data</dt><dd>{d.data_sources.join(' · ')}</dd></>}
+    {d.attack && <><dt>att&amp;ck</dt><dd>{d.attack.join(' · ')}</dd></>}
+    <dt>started</dt><dd>{fmt(d.date)}</dd>
+    {d.updated && <><dt>updated</dt><dd>{fmt(d.updated)}</dd></>}
+    {d.repo && <><dt>repo</dt><dd><a href={d.repo}>{d.repo.replace('https://', '')}</a></dd></>}
+  </dl>
+  <article class="prose">
+    <Content />
+  </article>
+  <p class="note">Built and tested in my own lab tenant. No employer data, code or configuration.</p>
+</Base>

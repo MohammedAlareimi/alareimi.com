@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+<Base title="Projects" description="SIEM, SOC engineering and security-automation projects built and tested in a personal lab.">
+  <h1>Projects</h1>
+  <p class="lede">Things I've built in my own lab, with the code, the design decisions and what I'd change next.</p>
+  <ul class="cards">
+    {projects.map((p) => <ProjectCard project={p} />)}
+  </ul>
+  <p class="note">Everything here is built and tested in my own lab tenant. None of it contains employer data, code or configuration.</p>
+</Base>
