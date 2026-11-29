@@ -11,14 +11,14 @@ const sources = ['NHS England', 'Home Office', 'Education', 'Certification'] as 
   </div>
   <section class="panel" aria-labelledby="results-title">
     <h2 class="sr-only" id="results-title">Experience log</h2>
-    <pre class="query" id="kql" aria-label="Query"><span class="tbl">Career</span>
+    <pre class="query" id="kql" aria-label="Query" tabindex="0"><span class="tbl">Career</span>
 | <span class="kw">sort by</span> TimeGenerated <span class="kw">desc</span>
 | <span class="kw">project</span> TimeGenerated, Source, Role, Event</pre>
     <div class="chips" role="group" aria-label="Filter by source">
       {sources.map((s) => <button type="button" class="chip" aria-pressed="false" data-source={s}>{s}</button>)}
     </div>
     <p class="results-meta" id="meta" aria-live="polite">{career.length} results</p>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Results table">
       <table class="log">
         <thead><tr><th scope="col">TimeGenerated</th><th scope="col">Source</th><th scope="col" class="col-role">Role</th><th scope="col">Event</th></tr></thead>
         <tbody>
