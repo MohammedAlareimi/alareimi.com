@@ -17,8 +17,8 @@
     if (!btn) return;
     function label() {
       var next = current() === 'dark' ? 'light' : 'dark';
-      btn.textContent = next === 'dark' ? 'Dark' : 'Light';
       btn.setAttribute('aria-label', 'Switch to ' + next + ' theme');
+      btn.setAttribute('title', 'Switch to ' + next + ' theme');
     }
     label();
     btn.addEventListener('click', function () {

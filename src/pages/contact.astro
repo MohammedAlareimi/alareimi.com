@@ -17,9 +17,9 @@ const action = `https://formspree.io/f/${SITE.formspreeId}`;
           <form id="contact-form" class="incident" action={action} method="POST">
             <label>Severity
               <select name="severity">
-                <option>Informational: just saying hello</option>
+                <option selected>Informational: just saying hello</option>
                 <option>Low: a question about a project</option>
-                <option selected>Medium: a role or opportunity</option>
+                <option>Medium: a role or opportunity</option>
                 <option>High: time-sensitive</option>
               </select>
             </label>

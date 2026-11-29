@@ -1,26 +1,27 @@
 // Career events, shown as log rows. CV-level wording only.
 // Rule: Home Office = employer name + job title, nothing more.
-export type Source = 'NHS England' | 'Home Office' | 'Education' | 'Certification';
+export type Source = 'NHS England' | 'Home Office' | 'Education' | 'Training';
 
 export interface CareerEvent {
   time: string; // YYYY-MM
   source: Source;
   role: string;
   event: string;
+  milestone?: boolean; // shown on the About timeline (role and education changes)
 }
 
 export const career: CareerEvent[] = [
-  { time: '2026-04', source: 'Home Office', role: 'Associate DevOps Engineer', event: 'Joined the Home Office' },
-  { time: '2026-01', source: 'NHS England', role: 'Security Engineer, SOC Engineering', event: 'Root-caused and fixed a recurring production Logic App failure in SOC incident automation' },
+  { time: '2026-04', source: 'Home Office', role: 'Associate DevOps Engineer', event: 'Joined the Home Office', milestone: true },
+  { time: '2026-01', source: 'NHS England', role: 'Security Engineer, SOC Engineering', event: 'Root-caused and fixed a recurring production Logic App failure in SOC incident automation', milestone: true },
   { time: '2026-01', source: 'NHS England', role: 'Security Engineer, SOC Engineering', event: 'Built assurance monitoring and self-healing retries for SOC incident workflows' },
-  { time: '2025-06', source: 'Certification', role: '—', event: 'Blue Team Level 1 (BTL1)' },
-  { time: '2025', source: 'Certification', role: '—', event: 'Army Cyber Spartan: blue-team exercise' },
-  { time: '2025-01', source: 'NHS England', role: 'Threat Hunter', event: 'Co-led device-security reporting pipelines (Logic Apps, KQL, Power BI) and turned validated hunts into detections' },
-  { time: '2024-04', source: 'NHS England', role: 'Security Engineer, SOC Engineering', event: 'Built Sentinel platform health monitoring, adopted as the team’s daily health check' },
+  { time: '2025-06', source: 'Training', role: 'Certification', event: 'Blue Team Level 1 (BTL1)' },
+  { time: '2025', source: 'Training', role: 'Exercise', event: 'Army Cyber Spartan: blue-team exercise' },
+  { time: '2025-01', source: 'NHS England', role: 'Threat Hunter', event: 'Co-led device-security reporting pipelines (Logic Apps, KQL, Power BI) and turned validated hunts into detections', milestone: true },
+  { time: '2024-04', source: 'NHS England', role: 'Security Engineer, SOC Engineering', event: 'Built Sentinel platform health monitoring, adopted as the team’s daily health check', milestone: true },
   { time: '2024-04', source: 'NHS England', role: 'Security Engineer, SOC Engineering', event: 'Migrated 15+ production detections from Splunk SPL to Sentinel KQL' },
-  { time: '2023-10', source: 'Education', role: 'BSc (Hons) Cyber Security', event: 'Started degree apprenticeship, Cranfield University' },
-  { time: '2023-03', source: 'NHS England', role: 'SOC Analyst', event: 'Cut false positives on a cloud detection by 20–30%, impact-tested over seven days' },
-  { time: '2023', source: 'Certification', role: '—', event: 'Splunk Fundamentals 1 and 2' },
+  { time: '2023-10', source: 'Education', role: 'BSc (Hons) Cyber Security', event: 'Started degree apprenticeship, Cranfield University', milestone: true },
+  { time: '2023-03', source: 'NHS England', role: 'SOC Analyst', event: 'Cut false positives on a cloud detection by 20–30%, impact-tested over seven days', milestone: true },
+  { time: '2023', source: 'Training', role: 'Certification', event: 'Splunk Fundamentals 1 and 2' },
 ];
 
 export const proof = [

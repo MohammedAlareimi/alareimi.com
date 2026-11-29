@@ -26,7 +26,8 @@ const sevPill = { Low: 'pill-info', Medium: 'pill-warn', High: 'pill-high' } as 
             <dt>commit</dt><dd>{build.commitUrl ? <a href={build.commitUrl}>{build.commit}</a> : build.commit}</dd>
             <dt>pipeline</dt><dd>{build.runUrl ? <a href={build.runUrl}>GitHub Actions run</a> : 'local build'}</dd>
             <dt>hosting</dt><dd>Cloudflare Workers, static assets</dd>
-            <dt>dependencies</dt><dd>{build.directDependencies} direct · {build.installedPackages} installed (incl. dev)</dd>
+            <dt>shipped to you</dt><dd>HTML, one stylesheet, self-hosted fonts and a few small scripts of my own. No third-party scripts or libraries.</dd>
+            <dt>build deps</dt><dd>{build.directDependencies} direct, all build-time only</dd>
             <dt>safety gate</dt><dd id="gate">passed (a failing gate blocks deploy)</dd>
           </dl>
         </div>

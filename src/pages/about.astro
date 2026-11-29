@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
 import { career, skills } from '../data/career';
-const timeline = career.filter((e) => e.source !== 'Certification');
+const timeline = career.filter((e) => e.milestone);
 ---
 <Base title="About" crumb="Entity · About me" description="Mohammed Alareimi: security engineer focused on SIEM platform engineering, SOC engineering and security automation.">
   <div class="page-head">
@@ -38,10 +38,10 @@ const timeline = career.filter((e) => e.source !== 'Certification');
       </section>
 
       <section class="panel" aria-labelledby="timeline">
-        <div class="panel-head"><h2 class="panel-title" id="timeline">timeline</h2><a href="/experience/">Query all logs →</a></div>
+        <div class="panel-head"><h2 class="panel-title" id="timeline">timeline · one event per role</h2><a href="/experience/">Query all logs →</a></div>
         <ul class="rows">
           {timeline.map((e) => (
-            <li><span class="t">{e.time}</span><span>{e.event}<span class="sub">{e.source}{e.role !== '—' ? ` · ${e.role}` : ''}</span></span><span></span></li>
+            <li><span class="t">{e.time}</span><span>{e.event}<span class="sub">{e.source} · {e.role}</span></span><span></span></li>
           ))}
         </ul>
       </section>

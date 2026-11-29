@@ -190,3 +190,12 @@ textarea { min-height: 8rem; resize: vertical; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 @media print { .topbar, .rail, .tabbar, .cta-row, #theme-toggle { display: none !important; } .shell { display: block; } body { background: #fff; color: #000; } }
 @media (max-width: 480px) { .crumb { display: none; } .topbar-inner { gap: 0.5rem; padding: 0 0.75rem; } }
+.btn-icon { padding: 0; width: 2.25rem; min-height: 2.25rem; }
+.btn-icon .icon { width: 18px; height: 18px; }
+.icon-sun { display: none; }
+:root[data-theme='dark'] .icon-sun { display: block; }
+:root[data-theme='dark'] .icon-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .icon-sun { display: block; }
+  :root:not([data-theme='light']) .icon-moon { display: none; }
+}
