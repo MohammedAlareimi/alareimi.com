@@ -7,7 +7,7 @@ const action = `https://formspree.io/f/${SITE.formspreeId}`;
   <h1>Contact</h1>
   <p class="lede">The quickest way to reach me is this form or a message on <a href={SITE.linkedin}>LinkedIn</a>.</p>
 
-  <form id="contact-form" action={action} method="POST">
+  {SITE.formspreeId ? (<form id="contact-form" action={action} method="POST">
     <label>Name
       <input type="text" name="name" autocomplete="name" required maxlength="120" />
     </label>
@@ -23,7 +23,7 @@ const action = `https://formspree.io/f/${SITE.formspreeId}`;
     <input type="hidden" name="_subject" value="alareimi.com contact form" />
     <button class="btn btn-primary" type="submit">Send message</button>
     <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-  </form>
+  </form>) : (<p>The contact form is coming shortly. In the meantime, <a href={SITE.linkedin}>message me on LinkedIn</a>.</p>)}
 
   <p><a href={SITE.cvPath}>Download my CV (PDF)</a></p>
 
@@ -34,5 +34,5 @@ const action = `https://formspree.io/f/${SITE.formspreeId}`;
       and arrive in my inbox. I use them only to reply to you. Formspree's own retention and privacy terms also apply.
       To ask me to delete your message, say so in a reply or message me on LinkedIn.</p>
   </section>
-  <script is:inline src="/contact.js"></script>
+  {SITE.formspreeId && <script is:inline src="/contact.js"></script>}
 </Base>
