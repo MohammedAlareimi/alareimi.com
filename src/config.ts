@@ -8,6 +8,6 @@ export const SITE = {
   linkedin: 'https://www.linkedin.com/in/mohammed-alareimi',
   github: 'https://github.com/MohammedAlareimi',
   // Formspree form ID (the part after /f/). Empty string hides the form.
-  formspreeId: '',
+  formspreeId: 'xgakbpwn',
   cvPath: '/cv/Mohammed_Alareimi_CV.pdf',
 };
