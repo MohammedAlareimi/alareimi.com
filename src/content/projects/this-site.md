@@ -2,6 +2,21 @@
 title: alareimi.com, built like production
 summary: This site, run like a production service, with CI gates, strict security headers, a content-safety check, self-reported health and zero tracking.
 status: live
+type: Personal
+result: Every deploy gated on build, type check and a content-safety scan
+skills: [CI/CD, Web security, Infrastructure as code]
+query:
+  lang: js
+  code: |
+    // Deploy gate: block any term that must never ship
+    for (const f of textFiles) {
+      const text = stripTags(await readFile(f, 'utf8'));
+      for (const re of [...PUBLIC_DENY, ...PRIVATE_DENY]) {
+        const m = text.match(re);
+        if (m) errors.push(`${f}: forbidden content matched ${re}`);
+      }
+    }
+    if (errors.length) process.exit(1); // the deploy stops here
 stack: [Astro, Cloudflare Workers, GitHub Actions, Wrangler]
 repo: https://github.com/MohammedAlareimi/alareimi.com
 date: 2026-11-29

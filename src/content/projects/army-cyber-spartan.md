@@ -1,7 +1,10 @@
 ---
 title: Army Cyber Spartan 2025, blue team
-summary: Five days defending a simulated network against a live red team. I raised 9 of my team's 12 incident reports and cut repeat response from 12 to 2 minutes.
+summary: Five days as a blue-team analyst on an NHS England team, defending a simulated organisation against a live red team.
 status: completed
+type: Exercise
+result: Raised 9 of the team's 12 incident reports; repeat response cut from 12 to 2 minutes
+skills: [Incident response, Detection, Incident reporting, Threat-intel sharing]
 stack: [Elastic SIEM, MISP, MITRE ATT&CK]
 date: 2025-11-28
 order: 20
