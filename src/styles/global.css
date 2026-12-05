@@ -200,3 +200,29 @@ textarea { min-height: 8rem; resize: vertical; }
   :root:not([data-theme='light']) .icon-moon { display: none; }
 }
 @media (max-width: 480px) { .btn-long { display: none; } }
+
+/* Rule cards (projects) */
+.rule-list { list-style: none; margin: 0; padding: 1rem; display: grid; gap: 0.75rem; align-items: start; }
+@media (min-width: 900px) { .rule-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.rule { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; background: var(--panel); }
+.rule[hidden] { display: none; }
+.rule-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+.rule-name { font-size: 1rem; margin: 0; line-height: 1.35; }
+.rule-name a { color: var(--text); text-decoration: none; }
+.rule-name a:hover { color: var(--accent); }
+.rule-meta { display: flex; gap: 0.9rem; margin: 0; font: 0.72rem var(--mono); color: var(--faint); }
+.rule-desc { margin: 0; color: var(--muted); font-size: 0.88rem; }
+.rule-result { margin: 0; font-size: 0.88rem; font-weight: 500; }
+.rule-label { font: 500 0.7rem var(--mono); color: var(--accent); margin-right: 0.35rem; }
+.rule-details { border-top: 1px solid var(--border); padding-top: 0.5rem; margin-top: auto; }
+.rule-details summary { list-style: none; gap: 0.4rem; cursor: pointer; font: 500 0.78rem var(--mono); color: var(--muted); min-height: 2rem; display: flex; align-items: center; }
+.rule-details summary:hover { color: var(--accent); }
+.rule-details .kv { margin-top: 0.4rem; font-size: 0.82rem; }
+.rule-details .kv dd a + a { margin-left: 0.5rem; }
+.rule-query { margin: 0.6rem 0 0; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.74rem; overflow-x: auto; }
+.rule-open { font-size: 0.82rem; align-self: flex-start; }
+.rule-details summary::-webkit-details-marker { display: none; }
+.rule-details summary::before { content: '▸'; transition: transform 0.15s; }
+.rule-details[open] summary::before { transform: rotate(90deg); }
+.rule-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.rule-tags li { font: 500 0.7rem var(--mono); padding: 0.15rem 0.5rem; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--border); color: var(--muted); }

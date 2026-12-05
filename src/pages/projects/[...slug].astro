@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
+import { statusPill } from '../../data/rules';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects', ({ data }) => !data.draft);
@@ -10,7 +11,6 @@ const { project } = Astro.props;
 const { Content } = await render(project);
 const d = project.data;
 const fmt = (x: Date) => x.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
-const statusPill = { live: ['enabled · live', 'pill-ok'], 'in-progress': ['in progress', 'pill-warn'], archived: ['disabled', 'pill-muted'], completed: ['completed', 'pill-ok'] } as const;
 ---
 <Base title={d.title} description={d.summary} crumb={`Analytics rules · ${d.title}`}>
   <div class="page-head">
@@ -24,6 +24,7 @@ const statusPill = { live: ['enabled · live', 'pill-ok'], 'in-progress': ['in p
       <div class="panel-body">
         <dl class="meta">
           <dt>status</dt><dd><span class={`pill ${statusPill[d.status][1]}`}>{statusPill[d.status][0]}</span></dd>
+          <dt>type</dt><dd>{d.type}</dd>
           <dt>stack</dt><dd>{d.stack.join(' · ')}</dd>
           {d.data_sources && <><dt>data</dt><dd>{d.data_sources.join(' · ')}</dd></>}
           {d.attack && <><dt>att&amp;ck</dt><dd>{d.attack.join(' · ')}</dd></>}

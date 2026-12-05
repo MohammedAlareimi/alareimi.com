@@ -9,6 +9,11 @@ const projects = defineCollection({
     title: z.string(),
     summary: z.string().max(160),
     status: z.enum(['live', 'in-progress', 'archived', 'completed']),
+    type: z.enum(['Personal', 'Lab', 'Exercise', 'Production']),
+    result: z.string().max(90).optional(), // one plain line with the number
+    tags: z.array(z.string()).max(5).default([]), // chips on the card
+    skills: z.array(z.string()).optional(), // shown as "entity mapping"
+    query: z.object({ lang: z.string(), code: z.string().max(600) }).optional(),
     stack: z.array(z.string()).min(1),
     data_sources: z.array(z.string()).optional(),
     attack: z.array(z.string().regex(/^T\d{4}(\.\d{3})?$/)).optional(),

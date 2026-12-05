@@ -1,30 +1,55 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import { statusPill, ruleTypes } from '../../data/rules';
+
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
-const statusPill = { live: ['enabled · live', 'pill-ok'], 'in-progress': ['in progress', 'pill-warn'], archived: ['disabled', 'pill-muted'], completed: ['completed', 'pill-ok'] } as const;
+const types = ruleTypes.filter((t) => projects.some((p) => p.data.type === t));
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
 ---
-<Base title="Projects" crumb="Analytics rules · Projects" description="Projects by Mohammed Alareimi, built and tested in a personal lab: detections as code, automation and platform engineering.">
+<Base title="Projects" crumb="Analytics rules · Projects" description="Projects by Mohammed Alareimi: detection, automation and platform engineering, plus exercises. Lab work uses no employer data.">
   <div class="page-head">
     <p class="kicker">analytics rules · projects</p>
     <h1>Projects</h1>
-    <p class="lede">Each project is a rule in this workspace: what it does, how it works, what it found, and what I'd change next. Lab projects are built and tested in my own lab, with no employer data.</p>
+    <p class="lede">Each project is an analytics rule: what it is and what it achieved up front, with the technical detail one click below. Lab and personal projects use no employer data.</p>
   </div>
   <section class="panel" aria-labelledby="rules-title">
     <h2 class="sr-only" id="rules-title">Project list</h2>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Results table">
-      <table class="log">
-        <thead><tr><th scope="col">Rule</th><th scope="col">Status</th><th scope="col" class="col-role">Stack</th></tr></thead>
-        <tbody>
-          {projects.map((p) => (
-            <tr>
-              <td><a href={`/projects/${p.id}/`} style="font-weight:500">{p.data.title}</a><br /><span style="color:var(--muted);font-size:0.82rem">{p.data.summary}</span></td>
-              <td><span class={`pill ${statusPill[p.data.status][1]}`}>{statusPill[p.data.status][0]}</span></td>
-              <td class="col-role" style="font-size:0.8rem;color:var(--muted)">{p.data.stack.join(' · ')}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    {types.length > 1 && (
+      <div class="chips" role="group" aria-label="Filter by type">
+        {types.map((t) => <button type="button" class="chip" aria-pressed="false" data-type={t}>{t}</button>)}
+      </div>
+    )}
+    <p class="results-meta" id="rule-meta" aria-live="polite">{projects.length} {projects.length === 1 ? 'rule' : 'rules'}</p>
+    <ul class="rule-list">
+      {projects.map((p) => {
+        const d = p.data;
+        return (
+          <li class="rule" data-type={d.type}>
+            <div class="rule-top">
+              <h3 class="rule-name"><a href={`/projects/${p.id}/`}>{d.title}</a></h3>
+              <span class={`pill ${statusPill[d.status][1]}`}>{statusPill[d.status][0]}</span>
+            </div>
+            <p class="rule-meta"><span>{d.type}</span><span>{fmt(d.updated ?? d.date)}</span></p>
+            <p class="rule-desc">{d.summary}</p>
+            {d.result && <p class="rule-result"><span class="rule-label">result</span> {d.result}</p>}
+            {d.tags.length > 0 && <ul class="rule-tags" aria-label="Tags">{d.tags.map((t) => <li>{t}</li>)}</ul>}
+            <details class="rule-details">
+              <summary>Rule details</summary>
+              <dl class="kv">
+                {d.attack && <><dt>tactics</dt><dd>{d.attack.map((t) => <a href={`https://attack.mitre.org/techniques/${t.replace('.', '/')}/`}>{t}</a>)}</dd></>}
+                <dt>data sources</dt><dd>{(d.data_sources ?? d.stack).join(' · ')}</dd>
+                {d.skills && <><dt>entity mapping</dt><dd>{d.skills.join(' · ')}</dd></>}
+                <dt>last modified</dt><dd>{fmt(d.updated ?? d.date)}</dd>
+                {d.repo && <><dt>source</dt><dd><a href={d.repo}>GitHub repo</a></dd></>}
+              </dl>
+              {d.query && <pre class="query rule-query" tabindex="0" aria-label="Rule query"><code>{d.query.code}</code></pre>}
+            </details>
+            <a class="rule-open" href={`/projects/${p.id}/`}>Open rule →</a>
+          </li>
+        );
+      })}
+    </ul>
   </section>
+  <script is:inline src="/rules.js"></script>
 </Base>
