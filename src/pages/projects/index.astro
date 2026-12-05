@@ -2,13 +2,13 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
-const statusPill = { live: ['enabled · live', 'pill-ok'], 'in-progress': ['in progress', 'pill-warn'], archived: ['disabled', 'pill-muted'] } as const;
+const statusPill = { live: ['enabled · live', 'pill-ok'], 'in-progress': ['in progress', 'pill-warn'], archived: ['disabled', 'pill-muted'], completed: ['completed', 'pill-ok'] } as const;
 ---
 <Base title="Projects" crumb="Analytics rules · Projects" description="Projects by Mohammed Alareimi, built and tested in a personal lab: detections as code, automation and platform engineering.">
   <div class="page-head">
     <p class="kicker">analytics rules · projects</p>
     <h1>Projects</h1>
-    <p class="lede">Each project is a rule in this workspace: what it does, how it works, what it found, and what I'd change next. All built and tested in my own lab.</p>
+    <p class="lede">Each project is a rule in this workspace: what it does, how it works, what it found, and what I'd change next. Lab projects are built and tested in my own lab, with no employer data.</p>
   </div>
   <section class="panel" aria-labelledby="rules-title">
     <h2 class="sr-only" id="rules-title">Project list</h2>
