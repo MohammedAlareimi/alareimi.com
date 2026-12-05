@@ -43,7 +43,7 @@ const statusPill = { live: ['enabled', 'pill-ok'], 'in-progress': ['in progress'
       <section class="panel" aria-labelledby="events">
         <div class="panel-head"><h2 class="panel-title" id="events">top events · what I've delivered</h2><a href="/experience/">All logs →</a></div>
         <ul class="rows">
-          {proof.map((p) => <li><span class="t">{p.time}</span><span>{p.text}</span><span></span></li>)}
+          {proof.map((p) => <li><span class="t">{p.time}</span><span>{p.text}</span><span class="t">{p.source}</span></li>)}
         </ul>
       </section>
 
