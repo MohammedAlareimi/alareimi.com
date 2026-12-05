@@ -6,7 +6,7 @@ import { SITE } from '../config';
 import { proof } from '../data/career';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
-const statusPill = { live: ['enabled · live', 'pill-ok'], 'in-progress': ['in progress', 'pill-warn'], archived: ['disabled', 'pill-muted'] } as const;
+const statusPill = { live: ['enabled · live', 'pill-ok'], 'in-progress': ['in progress', 'pill-warn'], archived: ['disabled', 'pill-muted'], completed: ['completed', 'pill-ok'] } as const;
 ---
 <Base crumb="Overview · Home">
   <div class="grid" style="gap:1.25rem">

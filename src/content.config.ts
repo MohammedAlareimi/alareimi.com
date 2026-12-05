@@ -8,7 +8,7 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string().max(160),
-    status: z.enum(['live', 'in-progress', 'archived']),
+    status: z.enum(['live', 'in-progress', 'archived', 'completed']),
     stack: z.array(z.string()).min(1),
     data_sources: z.array(z.string()).optional(),
     attack: z.array(z.string().regex(/^T\d{4}(\.\d{3})?$/)).optional(),
