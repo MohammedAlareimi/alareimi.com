@@ -1,30 +1,41 @@
 // Career events, shown as log rows. CV-level wording only.
 // Rule: Home Office = employer, job title and high-level work already public on LinkedIn.
 // No system names, internal details or anything not already public.
+import type { ConnectorId } from './connectors';
+
 export type Source = 'NHS England' | 'Home Office' | 'Education' | 'Training';
 
+export type EventType = 'Role' | 'Achievement' | 'Certification' | 'Exercise' | 'Education';
+
 export interface CareerEvent {
-  time: string; // YYYY-MM
+  time: string; // YYYY-MM (or YYYY)
+  end?: string; // roles only: YYYY-MM, or omitted while current
   source: Source;
+  type: EventType;
   role: string;
   event: string;
-  milestone?: boolean; // shown on the About timeline (role and education changes)
+  tools?: ConnectorId[]; // roles: what the role used day to day; achievements: what that piece of work used
 }
 
+// Roles carry role-level tools. Achievements carry only the tools that specific work used.
 export const career: CareerEvent[] = [
-  { time: '2026', source: 'Home Office', role: 'Associate DevOps Engineer', event: 'Built a code-managed Splunk assurance dashboard that shows gaps in platform health evidence instead of reporting them as healthy' },
-  { time: '2026-04', source: 'Home Office', role: 'Associate DevOps Engineer', event: 'Joined the Home Office', milestone: true },
-  { time: '2026-01', source: 'NHS England', role: 'Security Engineer, SOC Engineering', event: 'Root-caused and fixed a recurring production Logic App failure in SOC incident automation', milestone: true },
-  { time: '2026-01', source: 'NHS England', role: 'Security Engineer, SOC Engineering', event: 'Built assurance monitoring and self-healing retries for SOC incident workflows' },
-  { time: '2025-06', source: 'Training', role: 'Certification', event: 'Blue Team Level 1 (BTL1)' },
-  { time: '2025', source: 'Training', role: 'Exercise', event: 'Army Cyber Spartan: blue-team exercise' },
-  { time: '2025-01', source: 'NHS England', role: 'Threat Hunter', event: 'Joined Threat Hunting; turned validated hunts into repeatable detections', milestone: true },
-  { time: '2024-06', source: 'NHS England', role: 'Security Engineer, SOC Engineering', event: 'Key contributor to an NHS-wide device security project covering 2M+ endpoints, building the queries and automation behind a national dashboard for security leaders' },
-  { time: '2024-04', source: 'NHS England', role: 'Security Engineer, SOC Engineering', event: 'Built Sentinel platform health monitoring, adopted as the team’s daily health check', milestone: true },
-  { time: '2024-04', source: 'NHS England', role: 'Security Engineer, SOC Engineering', event: 'Migrated 15+ production detections from Splunk SPL to Sentinel KQL' },
-  { time: '2023-10', source: 'Education', role: 'BSc (Hons) Cyber Security', event: 'Started degree apprenticeship, Cranfield University', milestone: true },
-  { time: '2023-03', source: 'NHS England', role: 'SOC Analyst', event: 'Cut false positives on a cloud detection by 20–30%, impact-tested over seven days', milestone: true },
-  { time: '2023', source: 'Training', role: 'Certification', event: 'Splunk Fundamentals 1 and 2' },
+  { time: '2026-04', source: 'Home Office', type: 'Role', role: 'Associate DevOps Engineer', event: 'Joined the Home Office as an Associate DevOps Engineer', tools: ['splunk', 'spl', 'gitlab'] },
+  { time: '2026', source: 'Home Office', type: 'Achievement', role: 'Associate DevOps Engineer', event: 'Built a code-managed Splunk assurance dashboard that shows gaps in platform health evidence instead of reporting them as healthy', tools: ['splunk', 'spl', 'gitlab'] },
+  { time: '2026-01', end: '2026-04', source: 'NHS England', type: 'Role', role: 'Security Engineer, SOC Engineering', event: 'Returned to SOC Engineering, building monitoring and automation around SOC incident workflows', tools: ['sentinel', 'kql', 'logicapps', 'azuremonitor', 'servicenow'] },
+  { time: '2026-01', source: 'NHS England', type: 'Achievement', role: 'Security Engineer, SOC Engineering', event: 'Root-caused and fixed a recurring production Logic App failure in SOC incident automation', tools: ['logicapps', 'sentinel'] },
+  { time: '2026-01', source: 'NHS England', type: 'Achievement', role: 'Security Engineer, SOC Engineering', event: 'Built assurance monitoring and self-healing retries for SOC incident workflows', tools: ['logicapps', 'azuremonitor', 'sentinel', 'servicenow'] },
+  { time: '2025-11', source: 'Training', type: 'Exercise', role: 'Exercise', event: 'Army Cyber Spartan: blue-team exercise' },
+  { time: '2025-06', source: 'Training', type: 'Certification', role: 'Certification', event: 'Blue Team Level 1 (BTL1)' },
+  { time: '2025-01', end: '2025-12', source: 'NHS England', type: 'Role', role: 'Threat Hunter', event: 'Moved into Threat Hunting', tools: ['defenderxdr', 'kql', 'azure', 'sentinel'] },
+  { time: '2025', source: 'NHS England', type: 'Achievement', role: 'Threat Hunter', event: 'Turned validated hunts into repeatable detections', tools: ['defenderxdr', 'kql'] },
+  { time: '2024-06', source: 'NHS England', type: 'Achievement', role: 'Security Engineer, SOC Engineering', event: 'Key contributor to an NHS-wide device security project covering 2M+ endpoints, building the queries and automation behind a national dashboard for security leaders', tools: ['kql', 'logicapps', 'powerbi'] },
+  { time: '2024-04', end: '2025-01', source: 'NHS England', type: 'Role', role: 'Security Engineer, SOC Engineering', event: 'Moved into SOC Engineering during the move from Splunk to Microsoft Sentinel', tools: ['sentinel', 'kql', 'splunk', 'spl', 'logicapps', 'azuremonitor', 'azuredevops', 'powerbi', 'jira', 'aws'] },
+  { time: '2024-04', source: 'NHS England', type: 'Achievement', role: 'Security Engineer, SOC Engineering', event: 'Built Sentinel platform health monitoring, adopted as the team’s daily health check', tools: ['sentinel', 'kql', 'azuremonitor'] },
+  { time: '2024-04', source: 'NHS England', type: 'Achievement', role: 'Security Engineer, SOC Engineering', event: 'Migrated 15+ production detections from Splunk SPL to Sentinel KQL', tools: ['splunk', 'spl', 'sentinel', 'kql', 'azuredevops'] },
+  { time: '2023-10', source: 'Education', type: 'Education', role: 'BSc (Hons) Cyber Security', event: 'Started degree apprenticeship, Cranfield University' },
+  { time: '2023-03', end: '2024-04', source: 'NHS England', type: 'Role', role: 'SOC Analyst', event: 'Started as a SOC Analyst at NHS England', tools: ['splunk', 'sentinel', 'defenderxdr', 'servicenow', 'azure', 'entra', 'aws'] },
+  { time: '2023-03', source: 'NHS England', type: 'Achievement', role: 'SOC Analyst', event: 'Cut false positives on a cloud detection by 20–30%, impact-tested over seven days', tools: ['aws'] },
+  { time: '2023', source: 'Training', type: 'Certification', role: 'Certification', event: 'Splunk Fundamentals 1 and 2' },
 ];
 
 export const proof = [

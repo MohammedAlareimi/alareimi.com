@@ -1,11 +1,12 @@
 ---
-interface Props { name: 'overview' | 'entity' | 'logs' | 'rules' | 'health' | 'incident' | 'external' }
+interface Props { name: 'overview' | 'entity' | 'logs' | 'rules' | 'connectors' | 'health' | 'incident' | 'external' }
 const { name } = Astro.props;
 const paths: Record<string, string> = {
   overview: 'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z',
   entity: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-3.3 3.6-6 8-6s8 2.7 8 6',
   logs: 'M4 6h16M4 12h10M4 18h7M17 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM21 22l-1.8-1.8',
   rules: 'M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6zM9 12l2 2 4-4',
+  connectors: 'M9 3v5M15 3v5M7 8h10v4a5 5 0 0 1-10 0zM12 17v4',
   health: 'M3 12h4l2-5 4 10 2-5h6',
   incident: 'M12 4l9 16H3zM12 10v4M12 17v.5',
   external: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',

@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
 import { career, skills } from '../data/career';
-const timeline = career.filter((e) => e.milestone);
+const timeline = career.filter((e) => e.type === 'Role' || e.type === 'Education');
 ---
 <Base title="About" crumb="Entity · About me" description="Mohammed Alareimi: security engineer focused on SIEM platform engineering, SOC engineering and security automation.">
   <div class="page-head">
@@ -47,7 +47,7 @@ const timeline = career.filter((e) => e.milestone);
       </section>
 
       <section class="panel" aria-labelledby="insights">
-        <div class="panel-head"><h2 class="panel-title" id="insights">insights · skills, certifications, exercises</h2></div>
+        <div class="panel-head"><h2 class="panel-title" id="insights">insights · skills, certifications, exercises</h2><a href="/connectors/">Where I used each →</a></div>
         <div class="panel-body">
           {skills.map((s) => (
             <div class="insight"><h3>{s.group}</h3><div class="tags">{s.items.map((i) => <span class="tag">{i}</span>)}</div></div>
