@@ -1,5 +1,6 @@
 // Career events, shown as log rows. CV-level wording only.
-// Rule: Home Office = employer name + job title, nothing more.
+// Rule: Home Office = employer, job title and high-level work already public on LinkedIn.
+// No system names, internal details or anything not already public.
 export type Source = 'NHS England' | 'Home Office' | 'Education' | 'Training';
 
 export interface CareerEvent {
@@ -11,6 +12,7 @@ export interface CareerEvent {
 }
 
 export const career: CareerEvent[] = [
+  { time: '2026', source: 'Home Office', role: 'Associate DevOps Engineer', event: 'Built a code-managed Splunk assurance dashboard that shows gaps in platform health evidence instead of reporting them as healthy' },
   { time: '2026-04', source: 'Home Office', role: 'Associate DevOps Engineer', event: 'Joined the Home Office', milestone: true },
   { time: '2026-01', source: 'NHS England', role: 'Security Engineer, SOC Engineering', event: 'Root-caused and fixed a recurring production Logic App failure in SOC incident automation', milestone: true },
   { time: '2026-01', source: 'NHS England', role: 'Security Engineer, SOC Engineering', event: 'Built assurance monitoring and self-healing retries for SOC incident workflows' },
