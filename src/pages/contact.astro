@@ -3,9 +3,9 @@ import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
 const action = `https://formspree.io/f/${SITE.formspreeId}`;
 ---
-<Base title="Contact" crumb="Incidents · Create incident" description="Get in touch with Mohammed Alareimi.">
+<Base title="Contact" crumb="Incidents · Contact" description="Get in touch with Mohammed Alareimi.">
   <div class="page-head">
-    <p class="kicker">incidents · new</p>
+    <p class="kicker">incidents · new · contact</p>
     <h1>Create incident</h1>
     <p class="lede">The quickest way to reach me. This one goes straight to my inbox, not a queue. You can also message me on <a href={SITE.linkedin}>LinkedIn</a>.</p>
   </div>
@@ -23,12 +23,12 @@ const action = `https://formspree.io/f/${SITE.formspreeId}`;
                 <option>High: time-sensitive</option>
               </select>
             </label>
-            <label>Reported by <input type="text" name="name" autocomplete="name" required maxlength="120" /></label>
+            <label>Reported by (your name) <input type="text" name="name" autocomplete="name" required maxlength="120" /></label>
             <label>Email <input type="email" name="email" autocomplete="email" required maxlength="200" /></label>
             <label>Description <textarea name="message" required maxlength="5000"></textarea></label>
             <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
             <input type="hidden" name="_subject" value="alareimi.com: new incident" />
-            <div><button class="btn btn-primary" type="submit">Create incident</button></div>
+            <div><button class="btn btn-primary" type="submit">Send · create incident</button></div>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </form>
         ) : (

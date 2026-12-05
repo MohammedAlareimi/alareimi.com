@@ -199,3 +199,4 @@ textarea { min-height: 8rem; resize: vertical; }
   :root:not([data-theme='light']) .icon-sun { display: block; }
   :root:not([data-theme='light']) .icon-moon { display: none; }
 }
+@media (max-width: 480px) { .btn-long { display: none; } }
