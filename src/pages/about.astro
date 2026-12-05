@@ -38,7 +38,7 @@ const timeline = career.filter((e) => e.milestone);
       </section>
 
       <section class="panel" aria-labelledby="timeline">
-        <div class="panel-head"><h2 class="panel-title" id="timeline">timeline · one event per role</h2><a href="/experience/">Query all logs →</a></div>
+        <div class="panel-head"><h2 class="panel-title" id="timeline">timeline · one event per role</h2><a href="/experience/">Full experience →</a></div>
         <ul class="rows">
           {timeline.map((e) => (
             <li><span class="t">{e.time}</span><span>{e.event}<span class="sub">{e.source} · {e.role}</span></span><span></span></li>

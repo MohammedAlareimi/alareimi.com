@@ -10,7 +10,7 @@ const { project } = Astro.props;
 const { Content } = await render(project);
 const d = project.data;
 const fmt = (x: Date) => x.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
-const statusPill = { live: ['enabled', 'pill-ok'], 'in-progress': ['in progress', 'pill-warn'], archived: ['disabled', 'pill-muted'] } as const;
+const statusPill = { live: ['enabled · live', 'pill-ok'], 'in-progress': ['in progress', 'pill-warn'], archived: ['disabled', 'pill-muted'] } as const;
 ---
 <Base title={d.title} description={d.summary} crumb={`Analytics rules · ${d.title}`}>
   <div class="page-head">

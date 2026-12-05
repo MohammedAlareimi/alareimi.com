@@ -6,7 +6,7 @@ import { SITE } from '../config';
 import { proof } from '../data/career';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
-const statusPill = { live: ['enabled', 'pill-ok'], 'in-progress': ['in progress', 'pill-warn'], archived: ['disabled', 'pill-muted'] } as const;
+const statusPill = { live: ['enabled · live', 'pill-ok'], 'in-progress': ['in progress', 'pill-warn'], archived: ['disabled', 'pill-muted'] } as const;
 ---
 <Base crumb="Overview · Home">
   <div class="grid" style="gap:1.25rem">
@@ -41,14 +41,14 @@ const statusPill = { live: ['enabled', 'pill-ok'], 'in-progress': ['in progress'
 
     <div class="grid grid-2">
       <section class="panel" aria-labelledby="events">
-        <div class="panel-head"><h2 class="panel-title" id="events">top events · what I've delivered</h2><a href="/experience/">All logs →</a></div>
+        <div class="panel-head"><h2 class="panel-title" id="events">top events · what I've delivered</h2><a href="/experience/">All experience →</a></div>
         <ul class="rows">
           {proof.map((p) => <li><span class="t">{p.time}</span><span>{p.text}</span><span class="t">{p.source}</span></li>)}
         </ul>
       </section>
 
       <section class="panel" aria-labelledby="rules">
-        <div class="panel-head"><h2 class="panel-title" id="rules">analytics rules · projects</h2><a href="/projects/">All rules →</a></div>
+        <div class="panel-head"><h2 class="panel-title" id="rules">analytics rules · projects</h2><a href="/projects/">All projects →</a></div>
         <ul class="rows">
           {projects.map((p) => (
             <li>
