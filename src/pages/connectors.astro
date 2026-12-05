@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { buildConnectors, statusInfo, fmtWhen, type ConnectorStatus } from '../data/connectors';
+
+const projects = await getCollection('projects', ({ data }) => !data.draft);
+const connectors = buildConnectors(projects);
+const count = (s: ConnectorStatus) => connectors.filter((c) => c.status === s).length;
+const statuses = (['Connected', 'Lab', 'Learning'] as const).filter((s) => count(s) > 0);
+---
+<Base title="Skills" crumb="Data connectors · Skills" description="The tools Mohammed Alareimi works with, shown as SIEM data connectors: which are used in real work, which in lab projects, and where each was used.">
+  <div class="page-head">
+    <p class="kicker">data connectors · skills</p>
+    <h1>Skills &amp; tools</h1>
+    <p class="lede">Every tool I work with, shown as a data connector. <strong>Connected</strong> means I've used it in real work; <strong>Lab</strong> means personal projects or exercises. Open one to see where it was used. This page builds itself from my experience and projects.</p>
+  </div>
+
+  <div class="tiles conn-tiles">
+    <div class="tile"><div class="tile-label">Connectors</div><div class="tile-value">{connectors.length}</div></div>
+    {statuses.map((s) => (
+      <div class="tile"><div class="tile-label">{s}</div><div class={`tile-value ${s === 'Connected' ? 'ok' : ''}`}>{count(s)}</div></div>
+    ))}
+  </div>
+
+  <section class="panel" aria-labelledby="conn-title" style="margin-top:1rem">
+    <h2 class="sr-only" id="conn-title">Connector list</h2>
+    <div class="chips" role="group" aria-label="Filter by status">
+      {statuses.map((s) => <button type="button" class="chip" aria-pressed="false" data-status={s}>{s}</button>)}
+    </div>
+    <div class="conn-head" aria-hidden="true"><span>Connector</span><span>Status</span><span>Last data received</span></div>
+    <ul class="conn-list">
+      {connectors.map((c) => (
+        <li class="conn" data-status={c.status} id={c.id}>
+          <details>
+            <summary>
+              <span class="conn-name"><span class={`conn-dot ${statusInfo[c.status].pill}`} aria-hidden="true"></span><span><strong>{c.name}</strong><small>{c.category} · {c.usage.length ? `${c.usage.length} ${c.usage.length === 1 ? 'source' : 'sources'}` : 'learning'}</small></span></span>
+              <span><span class={`pill ${statusInfo[c.status].pill}`}>{c.status}</span></span>
+              <span class="conn-last">{fmtWhen(c.last)}</span>
+            </summary>
+            <div class="conn-body">
+              <p>{c.about}</p>
+              {c.usage.length > 0 ? (
+                <>
+                  <p class="conn-label">data received from</p>
+                  <ul class="conn-usage">
+                    {c.usage.map((u) => (
+                      <li><span class="t">{fmtWhen(u.when)}</span><span><a href={u.href}>{u.label}</a><small>{u.detail}</small></span></li>
+                    ))}
+                  </ul>
+                </>
+              ) : <p class="conn-label">no data received yet</p>}
+            </div>
+          </details>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <script is:inline src="/connectors.js"></script>
+</Base>

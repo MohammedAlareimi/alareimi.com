@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { statusPill, ruleTypes } from '../../data/rules';
+import { connectorFor } from '../../data/connectors';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const types = ruleTypes.filter((t) => projects.some((p) => p.data.type === t));
@@ -38,7 +39,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', year: '
               <summary>Rule details</summary>
               <dl class="kv">
                 {d.attack && <><dt>tactics</dt><dd>{d.attack.map((t) => <a href={`https://attack.mitre.org/techniques/${t.replace('.', '/')}/`}>{t}</a>)}</dd></>}
-                <dt>data sources</dt><dd>{(d.data_sources ?? d.stack).join(' · ')}</dd>
+                <dt>data sources</dt><dd class="ds">{(d.data_sources ?? d.stack).map((x) => { const id = connectorFor(x); return id ? <a href={`/connectors/#${id}`}>{x}</a> : <span>{x}</span>; })}</dd>
                 {d.skills && <><dt>entity mapping</dt><dd>{d.skills.join(' · ')}</dd></>}
                 <dt>last modified</dt><dd>{fmt(d.updated ?? d.date)}</dd>
                 {d.repo && <><dt>source</dt><dd><a href={d.repo}>GitHub repo</a></dd></>}
