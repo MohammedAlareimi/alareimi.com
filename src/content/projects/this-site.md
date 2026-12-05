@@ -4,6 +4,7 @@ summary: This site, run like a production service, with CI gates, strict securit
 status: live
 type: Personal
 result: Every deploy gated on build, type check and a content-safety scan
+tags: [CI/CD, Security headers, Cloudflare, Automation]
 skills: [CI/CD, Web security, Infrastructure as code]
 query:
   lang: js

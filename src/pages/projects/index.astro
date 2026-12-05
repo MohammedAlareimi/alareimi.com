@@ -33,6 +33,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', year: '
             <p class="rule-meta"><span>{d.type}</span><span>{fmt(d.updated ?? d.date)}</span></p>
             <p class="rule-desc">{d.summary}</p>
             {d.result && <p class="rule-result"><span class="rule-label">result</span> {d.result}</p>}
+            {d.tags.length > 0 && <ul class="rule-tags" aria-label="Tags">{d.tags.map((t) => <li>{t}</li>)}</ul>}
             <details class="rule-details">
               <summary>Rule details</summary>
               <dl class="kv">

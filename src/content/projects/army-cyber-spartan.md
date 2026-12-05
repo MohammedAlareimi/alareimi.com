@@ -4,6 +4,7 @@ summary: Five days as a blue-team analyst on an NHS England team, defending a si
 status: completed
 type: Exercise
 result: Raised 9 of the team's 12 incident reports; repeat response cut from 12 to 2 minutes
+tags: [Incident response, Blue team, Detection, Threat intel sharing]
 skills: [Incident response, Detection, Incident reporting, Threat-intel sharing]
 stack: [Elastic SIEM, MISP, MITRE ATT&CK]
 date: 2025-11-28
