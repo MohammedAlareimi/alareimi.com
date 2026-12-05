@@ -1,30 +1,45 @@
 ---
 import Base from '../layouts/Base.astro';
 import { career } from '../data/career';
+import { connectorCatalogue, fmtWhen } from '../data/connectors';
 const sources = ['NHS England', 'Home Office', 'Education', 'Training'] as const;
+const types = ['Role', 'Achievement', 'Certification', 'Exercise', 'Education'] as const;
+const typePill = { Role: 'pill-info', Achievement: 'pill-ok', Certification: 'pill-muted', Exercise: 'pill-warn', Education: 'pill-muted' } as const;
 ---
 <Base title="Experience" crumb="Logs · Experience" description="Mohammed Alareimi's experience, presented as a log query: roles, achievements, education and certifications.">
   <div class="page-head">
     <p class="kicker">logs · experience</p>
     <h1>Career logs</h1>
-    <p class="lede">My experience as a query. Use the filters to narrow it down; the query updates as you do.</p>
+    <p class="lede">My experience as a query. Filter by where or what kind of event; the query updates as you do. Tool tags open the matching data connector.</p>
   </div>
   <section class="panel" aria-labelledby="results-title">
     <h2 class="sr-only" id="results-title">Experience log</h2>
     <pre class="query" id="kql" aria-label="Query" tabindex="0"><span class="tbl">Career</span>
 | <span class="kw">sort by</span> TimeGenerated <span class="kw">desc</span>
-| <span class="kw">project</span> TimeGenerated, Source, Role, Event</pre>
+| <span class="kw">project</span> TimeGenerated, Source, EventType, Event, Tools</pre>
     <div class="chips" role="group" aria-label="Filter by source">
       {sources.map((s) => <button type="button" class="chip" aria-pressed="false" data-source={s}>{s}</button>)}
+    </div>
+    <div class="chips" role="group" aria-label="Filter by event type">
+      {types.map((t) => <button type="button" class="chip" aria-pressed="false" data-type={t}>{t}</button>)}
     </div>
     <p class="results-meta" id="meta" aria-live="polite">{career.length} results</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Results table">
       <table class="log">
-        <thead><tr><th scope="col">TimeGenerated</th><th scope="col">Source</th><th scope="col" class="col-role">Role</th><th scope="col">Event</th></tr></thead>
+        <thead><tr><th scope="col">TimeGenerated</th><th scope="col">Source</th><th scope="col" class="col-role">EventType</th><th scope="col">Event</th></tr></thead>
         <tbody>
           {career.map((e) => (
-            <tr data-source={e.source}>
-              <td class="t">{e.time}</td><td class="src">{e.source}</td><td class="col-role">{e.role}</td><td>{e.event}</td>
+            <tr data-source={e.source} data-type={e.type} class={e.type === 'Role' ? 'is-role' : undefined}>
+              <td class="t">{e.time}{e.type === 'Role' && <span class="t-end">to {e.end ?? 'now'}</span>}</td>
+              <td class="src">{e.source}</td>
+              <td class="col-role"><span class={`pill ${typePill[e.type]}`}>{e.type}</span></td>
+              <td>
+                {e.type === 'Role' ? <strong>{e.role}</strong> : e.type === 'Achievement' && <span class="ev-role">{e.role}</span>}
+                <span class="ev">{e.event}</span>
+                {e.tools && e.tools.length > 0 && (
+                  <span class="ev-tools">{e.tools.map((t) => <a href={`/connectors/#${t}`}>{connectorCatalogue[t].name}</a>)}</span>
+                )}
+              </td>
             </tr>
           ))}
         </tbody>

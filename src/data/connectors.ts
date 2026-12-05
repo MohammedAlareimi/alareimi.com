@@ -1,6 +1,6 @@
 // Data connectors = the tools I use. Status and dates are derived at build time from
 // career events (tools: [...]) and projects (stack, data_sources, tags), so nothing is kept twice.
-// Only `learning` is set by hand: a tool I'm picking up but haven't used in real work yet.
+// Connected = appears in a work role. Lab = only in projects or exercises.
 import type { CollectionEntry } from 'astro:content';
 import { career } from './career';
 
@@ -24,22 +24,20 @@ export const connectorCatalogue = {
   githubactions: { name: 'GitHub Actions', category: 'As code', about: 'CI gates and automated deploys.' },
   cloudflare: { name: 'Cloudflare', category: 'Cloud', aliases: ['Cloudflare Workers'], about: 'Edge hosting, headers and DNS.' },
   misp: { name: 'MISP', category: 'Threat intel', about: 'Threat-intelligence sharing platform.' },
-  python: { name: 'Python', category: 'Language', learning: true, about: 'Scripting and automation; currently refreshing.' },
-} as const satisfies Record<string, { name: string; category: string; about: string; aliases?: readonly string[]; learning?: boolean }>;
+} as const satisfies Record<string, { name: string; category: string; about: string; aliases?: readonly string[] }>;
 
 export type ConnectorId = keyof typeof connectorCatalogue;
-export type ConnectorStatus = 'Connected' | 'Lab' | 'Learning';
-export interface Usage { label: string; detail: string; href: string; when: string; work: boolean }
-export interface Connector { id: ConnectorId; name: string; category: string; about: string; status: ConnectorStatus; last?: string; usage: Usage[] }
+export type ConnectorStatus = 'Connected' | 'Lab';
+export interface Usage { label: string; detail: string; href: string; when: string }
+export interface Connector { id: ConnectorId; name: string; category: string; about: string; status: ConnectorStatus; range: string; roles: Usage[]; evidence: Usage[] }
 
 export const statusInfo: Record<ConnectorStatus, { pill: string; meaning: string }> = {
   Connected: { pill: 'pill-ok', meaning: 'Used in real work' },
   Lab: { pill: 'pill-info', meaning: 'Used in personal projects or exercises' },
-  Learning: { pill: 'pill-warn', meaning: 'Currently learning' },
 };
 
-const WORK = new Set(['NHS England', 'Home Office']);
 const norm = (s: string) => s.trim().toLowerCase();
+const NOW = String(new Date().getFullYear());
 
 /** Which connector (if any) a project's stack or tag item refers to. */
 export function connectorFor(item: string): ConnectorId | undefined {
@@ -50,37 +48,50 @@ export function connectorFor(item: string): ConnectorId | undefined {
   });
 }
 
+/** '2024-04' → 'Apr 2024'; '2026' → '2026'. */
+export function fmtWhen(w?: string) {
+  if (!w) return 'now';
+  const [y, m] = w.split('-');
+  return m ? new Date(Number(y), Number(m) - 1).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }) : y;
+}
+
 export function buildConnectors(projects: CollectionEntry<'projects'>[]): Connector[] {
-  const usage = new Map<ConnectorId, Usage[]>();
-  const add = (id: ConnectorId, u: Usage) => usage.set(id, [...(usage.get(id) ?? []), u]);
+  const roles = new Map<ConnectorId, Usage[]>();
+  const evidence = new Map<ConnectorId, Usage[]>();
+  const years = new Map<ConnectorId, string[]>();
+  const push = <T>(m: Map<ConnectorId, T[]>, id: ConnectorId, v: T) => m.set(id, [...(m.get(id) ?? []), v]);
 
   for (const e of career) {
     for (const id of e.tools ?? []) {
-      add(id, { label: `${e.role}, ${e.source}`, detail: e.event, href: '/experience/', when: e.time, work: WORK.has(e.source) });
+      if (e.type === 'Role') {
+        push(roles, id, { label: `${e.role}, ${e.source}`, detail: `${fmtWhen(e.time)} – ${fmtWhen(e.end)}`, href: '/experience/', when: e.time });
+        push(years, id, e.time.slice(0, 4));
+        push(years, id, e.end ? e.end.slice(0, 4) : NOW);
+      } else {
+        push(evidence, id, { label: e.event, detail: `${e.role}, ${e.source}`, href: '/experience/', when: e.time });
+        push(years, id, e.time.slice(0, 4));
+      }
     }
   }
   for (const p of projects) {
     const d = p.data;
     const ids = new Set([...d.stack, ...(d.data_sources ?? []), ...d.tags].map(connectorFor).filter(Boolean) as ConnectorId[]);
     const when = (d.updated ?? d.date).toISOString().slice(0, 7);
-    for (const id of ids) add(id, { label: `${d.title}`, detail: `${d.type} project`, href: `/projects/${p.id}/`, when, work: false });
+    for (const id of ids) {
+      push(evidence, id, { label: d.title, detail: `${d.type} project`, href: `/projects/${p.id}/`, when });
+      push(years, id, when.slice(0, 4));
+    }
   }
 
-  const rank: Record<ConnectorStatus, number> = { Connected: 0, Lab: 1, Learning: 2 };
   return (Object.keys(connectorCatalogue) as ConnectorId[])
     .map((id) => {
-      const c = connectorCatalogue[id] as { name: string; category: string; about: string; learning?: boolean };
-      const u = (usage.get(id) ?? []).sort((a, b) => b.when.localeCompare(a.when));
-      const status: ConnectorStatus = u.some((x) => x.work) ? 'Connected' : u.length ? 'Lab' : 'Learning';
-      return { id, name: c.name, category: c.category, about: c.about, status, last: u[0]?.when, usage: u };
+      const c = connectorCatalogue[id] as { name: string; category: string; about: string };
+      const r = (roles.get(id) ?? []).sort((a, b) => b.when.localeCompare(a.when));
+      const ev = (evidence.get(id) ?? []).sort((a, b) => b.when.localeCompare(a.when));
+      const ys = (years.get(id) ?? []).sort();
+      const range = ys.length ? (ys[0] === ys[ys.length - 1] ? ys[0] : `${ys[0]}–${ys[ys.length - 1]}`) : '';
+      return { id, name: c.name, category: c.category, about: c.about, status: (r.length ? 'Connected' : 'Lab') as ConnectorStatus, range, roles: r, evidence: ev };
     })
-    .filter((c) => c.usage.length || (connectorCatalogue[c.id] as { learning?: boolean }).learning)
-    .sort((a, b) => rank[a.status] - rank[b.status] || b.usage.length - a.usage.length || a.name.localeCompare(b.name));
-}
-
-/** '2024-04' → 'Apr 2024'; '2026' → '2026'. */
-export function fmtWhen(w?: string) {
-  if (!w) return '—';
-  const [y, m] = w.split('-');
-  return m ? new Date(Number(y), Number(m) - 1).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }) : y;
+    .filter((c) => c.roles.length || c.evidence.length)
+    .sort((a, b) => (a.status === b.status ? 0 : a.status === 'Connected' ? -1 : 1) || b.roles.length - a.roles.length || b.evidence.length - a.evidence.length || a.name.localeCompare(b.name));
 }

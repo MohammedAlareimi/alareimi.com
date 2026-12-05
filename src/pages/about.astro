@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
 import { career, skills } from '../data/career';
-const timeline = career.filter((e) => e.milestone);
+const timeline = career.filter((e) => e.type === 'Role' || e.type === 'Education');
 ---
 <Base title="About" crumb="Entity · About me" description="Mohammed Alareimi: security engineer focused on SIEM platform engineering, SOC engineering and security automation.">
   <div class="page-head">
