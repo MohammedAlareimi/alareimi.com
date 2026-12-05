@@ -26,7 +26,7 @@ export const career: CareerEvent[] = [
   { time: '2026-01', source: 'NHS England', type: 'Achievement', role: 'Security Engineer, SOC Engineering', event: 'Built assurance monitoring and self-healing retries for SOC incident workflows', tools: ['logicapps', 'azuremonitor', 'sentinel', 'servicenow'] },
   { time: '2025-11', source: 'Training', type: 'Exercise', role: 'Exercise', event: 'Army Cyber Spartan: blue-team exercise' },
   { time: '2025-06', source: 'Training', type: 'Certification', role: 'Certification', event: 'Blue Team Level 1 (BTL1)' },
-  { time: '2025-01', end: '2026-01', source: 'NHS England', type: 'Role', role: 'Threat Hunter', event: 'Moved into Threat Hunting', tools: ['defenderxdr', 'kql', 'azure', 'sentinel'] },
+  { time: '2025-01', end: '2025-12', source: 'NHS England', type: 'Role', role: 'Threat Hunter', event: 'Moved into Threat Hunting', tools: ['defenderxdr', 'kql', 'azure', 'sentinel'] },
   { time: '2025', source: 'NHS England', type: 'Achievement', role: 'Threat Hunter', event: 'Turned validated hunts into repeatable detections', tools: ['defenderxdr', 'kql'] },
   { time: '2024-06', source: 'NHS England', type: 'Achievement', role: 'Security Engineer, SOC Engineering', event: 'Key contributor to an NHS-wide device security project covering 2M+ endpoints, building the queries and automation behind a national dashboard for security leaders', tools: ['kql', 'logicapps', 'powerbi'] },
   { time: '2024-04', end: '2025-01', source: 'NHS England', type: 'Role', role: 'Security Engineer, SOC Engineering', event: 'Moved into SOC Engineering during the move from Splunk to Microsoft Sentinel', tools: ['sentinel', 'kql', 'splunk', 'spl', 'logicapps', 'azuremonitor', 'azuredevops', 'powerbi', 'jira', 'aws'] },
