@@ -25,9 +25,9 @@ export const career: CareerEvent[] = [
 ];
 
 export const proof = [
-  { time: '2024', text: 'Sentinel health monitoring adopted as the team’s daily check' },
-  { time: '2024', text: '15+ production detections migrated from SPL to KQL' },
-  { time: '2026', text: 'Recurring production Logic App failure root-caused and fixed' },
+  { time: '2024', source: 'NHS England', text: 'Sentinel health monitoring adopted as the team’s daily check' },
+  { time: '2024', source: 'NHS England', text: '15+ production detections migrated from SPL to KQL' },
+  { time: '2026', source: 'NHS England', text: 'Recurring production Logic App failure root-caused and fixed' },
 ];
 
 export const skills = [
