@@ -20,7 +20,7 @@ export interface CareerEvent {
 // Roles carry role-level tools. Achievements carry only the tools that specific work used.
 export const career: CareerEvent[] = [
   { time: '2026-04', source: 'Home Office', type: 'Role', role: 'Associate DevOps Engineer', event: 'Joined the Home Office as an Associate DevOps Engineer', tools: ['splunk', 'spl', 'gitlab'] },
-  { time: '2026', source: 'Home Office', type: 'Achievement', role: 'Associate DevOps Engineer', event: 'Built a code-managed Splunk assurance dashboard that shows gaps in platform health evidence instead of reporting them as healthy', tools: ['splunk', 'spl', 'gitlab'] },
+  { time: '2026', source: 'Home Office', type: 'Achievement', role: 'Associate DevOps Engineer', event: 'Built a code-managed Splunk assurance dashboard giving the engineering team one view of platform health', tools: ['splunk', 'spl', 'gitlab'] },
   { time: '2026-01', end: '2026-04', source: 'NHS England', type: 'Role', role: 'Security Engineer, SOC Engineering', event: 'Returned to SOC Engineering, building monitoring and automation around SOC incident workflows', tools: ['sentinel', 'kql', 'logicapps', 'azuremonitor', 'servicenow'] },
   { time: '2026-01', source: 'NHS England', type: 'Achievement', role: 'Security Engineer, SOC Engineering', event: 'Root-caused and fixed a recurring production Logic App failure in SOC incident automation', tools: ['logicapps', 'sentinel'] },
   { time: '2026-01', source: 'NHS England', type: 'Achievement', role: 'Security Engineer, SOC Engineering', event: 'Built assurance monitoring and self-healing retries for SOC incident workflows', tools: ['logicapps', 'azuremonitor', 'sentinel', 'servicenow'] },
