@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "Source for alareimi.com \u2013 portfolio of Mohammed Alareimi, security engineer (SIEM & SOC engineering).",
+  "description": "Source for alareimi.com – portfolio of Mohammed Alareimi, security engineer (SIEM & SOC engineering).",
   "engines": {
     "node": ">=22.12.0"
   },
@@ -17,14 +17,14 @@
     "telemetry": "node scripts/telemetry.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.6",
-    "@fontsource/ibm-plex-mono": "^5.3.0",
-    "@fontsource/ibm-plex-sans": "^5.3.0",
-    "astro": "^7.4.13"
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "astro": "^7.5.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "typescript": "^6.0.3",
-    "wrangler": "^4.169.0"
+    "wrangler": "^4.176.0"
   }
 }
