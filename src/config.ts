@@ -1,10 +1,10 @@
 // Single place for site-wide settings.
 export const SITE = {
   name: 'Mohammed Alareimi',
-  role: 'Security engineer · SIEM & SOC engineering',
+  role: 'SIEM & Security Engineer · Sentinel, KQL, Splunk',
   url: 'https://alareimi.com',
   description:
-    'Mohammed Alareimi is a security engineer who builds SIEM, SOC and security-automation tooling across Microsoft Sentinel and Splunk.',
+    'Mohammed Alareimi is a SIEM and security engineer in Sheffield, UK: Microsoft Sentinel and Splunk detection engineering, KQL analytics and Logic Apps SOAR automation.',
   linkedin: 'https://www.linkedin.com/in/mohammed-alareimi',
   github: 'https://github.com/MohammedAlareimi',
   // Formspree form ID (the part after /f/). Empty string hides the form.

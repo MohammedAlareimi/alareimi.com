@@ -64,7 +64,7 @@ export function buildConnectors(projects: CollectionEntry<'projects'>[]): Connec
   for (const e of career) {
     for (const id of e.tools ?? []) {
       if (e.type === 'Role') {
-        push(roles, id, { label: `${e.role}, ${e.source}`, detail: `${fmtWhen(e.time)} – ${fmtWhen(e.end)}`, href: '/experience/', when: e.time });
+        push(roles, id, { label: `${e.role}, ${e.source}`, detail: `${fmtWhen(e.time)} to ${fmtWhen(e.end)}`, href: '/experience/', when: e.time });
         push(years, id, e.time.slice(0, 4));
         push(years, id, e.end ? e.end.slice(0, 4) : NOW);
       } else {
@@ -89,7 +89,7 @@ export function buildConnectors(projects: CollectionEntry<'projects'>[]): Connec
       const r = (roles.get(id) ?? []).sort((a, b) => b.when.localeCompare(a.when));
       const ev = (evidence.get(id) ?? []).sort((a, b) => b.when.localeCompare(a.when));
       const ys = (years.get(id) ?? []).sort();
-      const range = ys.length ? (ys[0] === ys[ys.length - 1] ? ys[0] : `${ys[0]}–${ys[ys.length - 1]}`) : '';
+      const range = ys.length ? (ys[0] === ys[ys.length - 1] ? ys[0] : `${ys[0]} to ${ys[ys.length - 1]}`) : '';
       return { id, name: c.name, category: c.category, about: c.about, status: (r.length ? 'Connected' : 'Lab') as ConnectorStatus, range, roles: r, evidence: ev };
     })
     .filter((c) => c.roles.length || c.evidence.length)

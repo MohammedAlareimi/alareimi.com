@@ -12,8 +12,9 @@ interface Props {
   title?: string;
   description?: string;
   crumb?: string; // SIEM-style location shown in the top bar, e.g. "Logs · Experience"
+  noindex?: boolean;
 }
-const { title, description = SITE.description, crumb = 'Overview · Home' } = Astro.props;
+const { title, description = SITE.description, crumb = 'Overview · Home', noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.role}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const path = Astro.url.pathname;
@@ -28,6 +29,20 @@ const nav = [
 ] as const;
 const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href)) ? 'page' : undefined;
 const year = new Date().getFullYear();
+// Structured data so search engines connect this site, LinkedIn and GitHub to one person.
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  jobTitle: 'SIEM & Security Engineer',
+  description: SITE.description,
+  url: SITE.url + '/',
+  image: SITE.url + '/img/mohammed.webp',
+  address: { '@type': 'PostalAddress', addressLocality: 'Sheffield', addressCountry: 'GB' },
+  sameAs: [SITE.linkedin, SITE.github],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Cranfield University' },
+  knowsAbout: ['SIEM engineering', 'Microsoft Sentinel', 'KQL', 'Splunk', 'SPL', 'Detection engineering', 'SOAR', 'Azure Logic Apps', 'Microsoft Defender XDR', 'MITRE ATT&CK', 'Security automation', 'SOC engineering'],
+};
 ---
 <!doctype html>
 <html lang="en-GB" class="no-js">
@@ -36,7 +51,7 @@ const year = new Date().getFullYear();
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)" />
@@ -53,6 +68,7 @@ const year = new Date().getFullYear();
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <script is:inline src="/theme.js"></script>
+    {(path === '/' || path === '/about/') && <script type="application/ld+json" set:html={JSON.stringify(personLd)} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
