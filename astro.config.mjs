@@ -6,7 +6,7 @@ export default defineConfig({
   site: 'https://alareimi.com',
   trailingSlash: 'always',
   output: 'static',
-  integrations: [sitemap()],
+  integrations: [sitemap({ customPages: ['https://alareimi.com/cv/Mohammed_Alareimi_CV.pdf'] })],
   build: {
     format: 'directory',
     // Keep all CSS in external files so the CSP can stay at style-src 'self'.
